@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>منصة عمر الشافعي للقرآن الكريم</title>
+
+  <!-- إعدادات التثبيت المباشر كتطبيق (PWA) للأندرويد والآيفون -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#04100e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="عمر الشافعي" />
+  <link rel="apple-touch-icon" href="1000529194.jpg" />
+  <link rel="icon" type="image/jpeg" href="1000529194.jpg" />
 
   <!-- تحميل خطوط عربية وإسلامية في الخلفية بدون تعطيل فتح الصفحة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,6 +84,7 @@
     .justify-center { justify-content: center; }
     .justify-between { justify-content: space-between; }
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .col-span-full { grid-column: 1 / -1; }
 
@@ -158,6 +172,7 @@
     .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
     .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
     .pt-1 { padding-top: 0.25rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
     .pb-2 { padding-bottom: 0.5rem; }
     .pb-4 { padding-bottom: 1rem; }
     .pb-32 { padding-bottom: 8rem; }
@@ -177,9 +192,13 @@
     .gap-2 { gap: 0.5rem; }
     .gap-2\.5 { gap: 0.625rem; }
     .gap-3 { gap: 0.75rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
     .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
     .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
     .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
     .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
 
     /* النصوص والخطوط */
@@ -190,6 +209,7 @@
     .text-base { font-size: 1rem; line-height: 1.5rem; }
     .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
     .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
     .font-bold { font-weight: 700; }
     .font-extrabold { font-weight: 800; }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
@@ -215,6 +235,7 @@
     .bg-\[\#071b17\] { background-color: #071b17; }
     .bg-black\/5 { background-color: rgba(0, 0, 0, 0.05); }
     .bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+    .bg-emerald-500 { background-color: #10b981; }
     .bg-emerald-600 { background-color: #059669; }
     .bg-emerald-700 { background-color: #047857; }
     .bg-emerald-800 { background-color: #065f46; }
@@ -334,6 +355,7 @@
     .hover\:bg-amber-500\/30:hover { background-color: rgba(245, 158, 11, 0.3); }
     .hover\:bg-rose-600\/25:hover { background-color: rgba(225, 29, 72, 0.25); }
     .hover\:border-emerald-700:hover { border-color: #047857; }
+    .hover\:border-amber-500\/40:hover { border-color: rgba(245, 158, 11, 0.4); }
     .hover\:text-white:hover { color: #ffffff; }
     .hover\:text-amber-200:hover { color: #fde68a; }
     .hover\:text-rose-300:hover { color: #fda4af; }
@@ -361,10 +383,13 @@
       .sm\:h-5 { height: 1.25rem; }
       .sm\:w-14 { width: 3.5rem; }
       .sm\:h-14 { height: 3.5rem; }
+      .sm\:max-w-lg { max-width: 32rem; }
       .sm\:p-4 { padding: 1rem; }
       .sm\:p-5 { padding: 1.25rem; }
       .sm\:p-8 { padding: 2rem; }
+      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
       .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:gap-2 { gap: 0.5rem; }
       .sm\:gap-2\.5 { gap: 0.625rem; }
       .sm\:gap-3 { gap: 0.75rem; }
       .sm\:text-\[11px\] { font-size: 11px; }
@@ -378,9 +403,34 @@
     @media (min-width: 1024px) {
       .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+
+    /* تنسيقات قسم الأذكار والأدعية والمسبحة الإلكترونية */
+    .dhikr-card { transition: all 0.2s ease; cursor: pointer; user-select: none; }
+    .dhikr-card:active { transform: scale(0.985); }
+    .tasbih-circle {
+      width: 175px;
+      height: 175px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #059669, #064e3b 65%, #022c22 100%);
+      border: 3px solid rgba(251, 191, 36, 0.8);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 2px 12px rgba(251, 191, 36, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .tasbih-circle:active {
+      transform: scale(0.94);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-32 selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- بيانات المنصة المدمجة (مربوطة مباشرة بملف الصورة 1000529194.jpg مع رقم إصدار محدّث للجميع) -->
+  <script type="application/json" id="embeddedAppConfig">{"buildVersion":1796420000000,"brandPhoto":"1000529194.jpg","pinHash":"","extraReciters":[],"customSurahs":{}}</script>
 
   <!-- إشعار منبثق (Toast) بديل لـ alert -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold transition-all max-w-[92vw]">
@@ -397,10 +447,11 @@
         <div class="flex flex-col items-center shrink-0">
           <img
             id="brandPhotoImg"
-            src="1000518419_2.jpg"
+            src="1000529194.jpg"
             alt="عمر الشافعي"
             onerror="handleBrandPhotoError(this)"
-            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover object-center shadow-md bg-emerald-950/80"
+            style="object-position: 50% 22%;"
+            class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover shadow-md bg-emerald-950/80"
           />
           <span class="text-[10px] sm:text-[11px] font-bold text-amber-300/95 mt-1 leading-none whitespace-nowrap">
             صدقة جارية
@@ -418,11 +469,36 @@
       </div>
 
       <!-- أزرار الوصول السريع -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button
           type="button"
-          onclick="toggleMushafPanel()"
-          class="flex items-center gap-1.5 bg-emerald-900/60 hover:bg-emerald-800/80 border border-emerald-700/60 text-emerald-100 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
+          onclick="openOfflineModal()"
+          class="flex items-center gap-1.5 bg-emerald-900/60 hover:bg-emerald-800/80 border border-emerald-700/60 text-emerald-100 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
+          title="إعدادات التشغيل بدون إنترنت"
+        >
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+          </svg>
+          <span class="hidden sm:inline">بدون نت</span>
+        </button>
+
+        <button
+          type="button"
+          id="pwaInstallBtn"
+          onclick="installPwaApp()"
+          class="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 border border-emerald-500/50 text-white px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
+          title="تثبيت التطبيق على الجوال"
+        >
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span class="hidden sm:inline">تثبيت</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openMushafQuick()"
+          class="flex items-center gap-1.5 bg-emerald-900/60 hover:bg-emerald-800/80 border border-emerald-700/60 text-emerald-100 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
           title="عرض صفحات المصحف"
         >
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -433,8 +509,21 @@
 
         <button
           type="button"
+          id="headerAdhkarBtn"
+          onclick="toggleAdhkarSection()"
+          class="flex items-center gap-1.5 bg-emerald-900/60 hover:bg-emerald-800/80 border border-emerald-700/60 text-emerald-100 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
+          title="الأذكار والأدعية والمسبحة"
+        >
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <span class="hidden sm:inline">الأذكار</span>
+        </button>
+
+        <button
+          type="button"
           onclick="openAdminModal()"
-          class="flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
+          class="flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors"
           title="لوحة الإدارة"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -444,173 +533,295 @@
         </button>
       </div>
     </div>
+
+    <!-- شريط تنبيه يظهر تلقائياً عند انقطاع الإنترنت -->
+    <div id="offlineStatusBanner" class="hidden bg-amber-500/15 border-t border-amber-500/30 px-4 py-1.5 text-center text-xs font-bold text-amber-200">
+      أنت الآن في وضع بدون إنترنت — يمكنك قراءة المصحف والأذكار والاستماع للسور المحفوظة بحرية
+    </div>
   </header>
 
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
 
-    <!-- شريط اختيار القارئ -->
-    <section aria-label="قائمة القراء">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-6 rounded-full bg-amber-400"></span>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">اختر القارئ</h2>
-          <span id="recitersCountBadge" class="text-xs bg-emerald-900/70 text-emerald-300 px-2.5 py-0.5 rounded-full font-bold">10 قراء</span>
-        </div>
-        <button
-          type="button"
-          onclick="openAdminModal('reciter')"
-          class="text-xs text-amber-300 hover:text-amber-200 font-bold flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20"
-        >
-          <span>+ إضافة قارئ</span>
-        </button>
-      </div>
+    <!-- شريط التنقل الرئيسي بين القرآن الكريم وقسم الأذكار والأدعية -->
+    <nav aria-label="أقسام المنصة" class="grid grid-cols-2 gap-2 bg-[#071b17] p-1.5 rounded-2xl border border-emerald-900/80 shadow-md">
+      <button
+        type="button"
+        id="mainNav-quran"
+        onclick="switchMainSection('quran')"
+        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-700 text-white shadow-md flex items-center justify-center gap-2"
+      >
+        <span>📖</span>
+        <span>القرآن الكريم والقراء</span>
+      </button>
+      <button
+        type="button"
+        id="mainNav-adhkar"
+        onclick="switchMainSection('adhkar')"
+        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-emerald-200 hover:bg-emerald-900/50 flex items-center justify-center gap-2"
+      >
+        <span>🤲</span>
+        <span>الأذكار والأدعية</span>
+      </button>
+    </nav>
 
-      <div id="recitersGrid" class="flex gap-2.5 overflow-x-auto pb-2 snap-x">
-        <!-- يتم توليد بطاقات القراء برمجياً -->
-      </div>
-    </section>
+    <!-- قسم القرآن الكريم (القراء + المصحف + السور) -->
+    <div id="quranMainView" class="space-y-6">
 
-    <!-- عارض صفحات المصحف الشريف المتزامن مع التلاوة -->
-    <section id="mushafSection" class="hidden rounded-3xl border overflow-hidden shadow-2xl transition-colors mushaf-paper">
-      <!-- شريط أدوات المصحف -->
-      <div id="mushafToolbar" class="px-4 py-3 border-b border-amber-800/20 flex flex-wrap items-center justify-between gap-2 bg-black/5">
-        <div class="flex items-center gap-2">
-          <span id="mushafSurahTitle" class="font-extrabold text-base sm:text-lg">سورة الفاتحة</span>
-          <span id="mushafPageInfo" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20">صفحة 1 • الجزء 1</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <!-- مزامنة تلقائية مع التلاوة -->
+      <!-- شريط اختيار القارئ -->
+      <section aria-label="قائمة القراء">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-amber-400"></span>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">اختر القارئ</h2>
+            <span id="recitersCountBadge" class="text-xs bg-emerald-900/70 text-emerald-300 px-2.5 py-0.5 rounded-full font-bold">10 قراء</span>
+          </div>
           <button
             type="button"
-            id="btnAutoSync"
-            onclick="toggleAutoSync()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors bg-emerald-700 text-white border-emerald-600"
-            title="تقليب الصفحات تلقائياً مع صوت القارئ"
+            onclick="openAdminModal('reciter')"
+            class="text-xs text-amber-300 hover:text-amber-200 font-bold flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20"
           >
-            مزامنة: مفعّلة
-          </button>
-
-          <!-- التبديل بين صفحة بصفحة وكل الآيات -->
-          <button
-            type="button"
-            id="btnMushafMode"
-            onclick="toggleMushafViewMode()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10 transition-colors"
-          >
-            كل الآيات
-          </button>
-
-          <!-- تكبير وتصغير الخط -->
-          <button
-            type="button"
-            onclick="changeMushafFontSize(2)"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10"
-            title="تكبير الخط"
-          >
-            A+
-          </button>
-          <button
-            type="button"
-            onclick="changeMushafFontSize(-2)"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10"
-            title="تصغير الخط"
-          >
-            A-
-          </button>
-
-          <!-- الوضع الورقي / الليلي -->
-          <button
-            type="button"
-            id="btnMushafTheme"
-            onclick="toggleMushafTheme()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10"
-          >
-            ليلي
-          </button>
-
-          <!-- إغلاق عارض المصحف -->
-          <button
-            type="button"
-            onclick="closeMushafPanel()"
-            class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600/15 text-rose-700 hover:bg-rose-600/25 border border-rose-600/30"
-            title="إغلاق المصحف"
-          >
-            إغلاق ✕
+            <span>+ إضافة قارئ</span>
           </button>
         </div>
-      </div>
 
-      <!-- نص الآيات -->
-      <div class="p-4 sm:p-8 max-h-[58vh] overflow-y-auto">
-        <div id="mushafBasmalah" class="quran-font text-center text-2xl sm:text-3xl mb-4 font-bold opacity-90">
-          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        <div id="recitersGrid" class="flex gap-2.5 overflow-x-auto pb-2 snap-x">
+          <!-- يتم توليد بطاقات القراء برمجياً -->
         </div>
-        <div id="mushafContent" class="quran-font text-justify text-2xl sm:text-3xl leading-[2.4] select-text">
-          اختر أي سورة لعرض صفحاتها بالرسم العثماني مع التلاوة.
-        </div>
-      </div>
+      </section>
 
-      <!-- شريط تقليب الصفحات -->
-      <div id="mushafPagination" class="px-4 py-3 border-t border-amber-800/20 flex items-center justify-between gap-2 bg-black/5">
-        <button
-          type="button"
-          id="btnPrevPage"
-          onclick="changeMushafPage(-1)"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-current/25 hover:bg-black/10 disabled:opacity-40"
-        >
-          ← الصفحة السابقة
-        </button>
-        <span id="mushafPageCounter" class="text-xs sm:text-sm font-bold opacity-85">1 / 1</span>
-        <button
-          type="button"
-          id="btnNextPage"
-          onclick="changeMushafPage(1)"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-current/25 hover:bg-black/10 disabled:opacity-40"
-        >
-          الصفحة التالية →
-        </button>
-      </div>
-    </section>
-
-    <!-- البحث والتصفية وقائمة السور (114 سورة) -->
-    <section aria-label="فهرس السور">
-      <div class="bg-[#071b17] border border-emerald-900/70 rounded-2xl p-3.5 sm:p-4 mb-4 space-y-3">
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <!-- حقل البحث -->
-          <div class="relative flex-1">
-            <input
-              type="text"
-              id="surahSearch"
-              oninput="renderSurahs()"
-              placeholder="ابحث عن سورة بالاسم أو الرقم (مثلاً: البقرة، الكهف، 36)..."
-              class="w-full bg-[#04100e] border border-emerald-800/80 focus:border-amber-500 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-emerald-500/70 outline-none"
-            />
-            <svg class="w-4 h-4 text-emerald-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+      <!-- عارض صفحات المصحف الشريف المتزامن مع التلاوة -->
+      <section id="mushafSection" class="hidden rounded-3xl border overflow-hidden shadow-2xl transition-colors mushaf-paper">
+        <!-- شريط أدوات المصحف -->
+        <div id="mushafToolbar" class="px-4 py-3 border-b border-amber-800/20 flex flex-wrap items-center justify-between gap-2 bg-black/5">
+          <div class="flex items-center gap-2">
+            <span id="mushafSurahTitle" class="font-extrabold text-base sm:text-lg">سورة الفاتحة</span>
+            <span id="mushafPageInfo" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20">صفحة 1 • الجزء 1</span>
           </div>
 
-          <!-- أزرار التصفية + إضافة سورة -->
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button type="button" onclick="setSurahFilter('all')" id="filter-all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white">الكل (114)</button>
-            <button type="button" onclick="setSurahFilter('مكية')" id="filter-مكية" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-900">مكية</button>
-            <button type="button" onclick="setSurahFilter('مدنية')" id="filter-مدنية" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-900">مدنية</button>
+          <div class="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              onclick="openAdminModal('surah')"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25"
+              id="btnAutoSync"
+              onclick="toggleAutoSync()"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors bg-emerald-700 text-white border-emerald-600"
+              title="تقليب الصفحات تلقائياً مع صوت القارئ"
             >
-              + إضافة سورة
+              مزامنة: مفعّلة
+            </button>
+
+            <button
+              type="button"
+              id="btnMushafMode"
+              onclick="toggleMushafViewMode()"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10 transition-colors"
+            >
+              كل الآيات
+            </button>
+
+            <button
+              type="button"
+              onclick="changeMushafFontSize(2)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10"
+              title="تكبير الخط"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              onclick="changeMushafFontSize(-2)"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10"
+              title="تصغير الخط"
+            >
+              A-
+            </button>
+
+            <button
+              type="button"
+              id="btnMushafTheme"
+              onclick="toggleMushafTheme()"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10"
+            >
+              ليلي
+            </button>
+
+            <button
+              type="button"
+              onclick="closeMushafPanel()"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-600/15 text-rose-700 hover:bg-rose-600/25 border border-rose-600/30"
+              title="إغلاق المصحف"
+            >
+              إغلاق ✕
             </button>
           </div>
         </div>
+
+        <!-- نص الآيات -->
+        <div class="p-4 sm:p-8 max-h-[58vh] overflow-y-auto">
+          <div id="mushafBasmalah" class="quran-font text-center text-2xl sm:text-3xl mb-4 font-bold opacity-90">
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+          </div>
+          <div id="mushafContent" class="quran-font text-justify text-2xl sm:text-3xl leading-[2.4] select-text">
+            اختر أي سورة لعرض صفحاتها بالرسم العثماني مع التلاوة.
+          </div>
+        </div>
+
+        <!-- شريط تقليب الصفحات -->
+        <div id="mushafPagination" class="px-4 py-3 border-t border-amber-800/20 flex items-center justify-between gap-2 bg-black/5">
+          <button
+            type="button"
+            id="btnPrevPage"
+            onclick="changeMushafPage(-1)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-current/25 hover:bg-black/10 disabled:opacity-40"
+          >
+            ← الصفحة السابقة
+          </button>
+          <span id="mushafPageCounter" class="text-xs sm:text-sm font-bold opacity-85">1 / 1</span>
+          <button
+            type="button"
+            id="btnNextPage"
+            onclick="changeMushafPage(1)"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-current/25 hover:bg-black/10 disabled:opacity-40"
+          >
+            الصفحة التالية →
+          </button>
+        </div>
+      </section>
+
+      <!-- البحث والتصفية وقائمة السور (114 سورة) -->
+      <section aria-label="فهرس السور">
+        <div class="bg-[#071b17] border border-emerald-900/70 rounded-2xl p-3.5 sm:p-4 mb-4 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <!-- حقل البحث -->
+            <div class="relative flex-1">
+              <input
+                type="text"
+                id="surahSearch"
+                oninput="renderSurahs()"
+                placeholder="ابحث عن سورة بالاسم أو الرقم (مثلاً: البقرة، الكهف، 36)..."
+                class="w-full bg-[#04100e] border border-emerald-800/80 focus:border-amber-500 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-emerald-500/70 outline-none"
+              />
+              <svg class="w-4 h-4 text-emerald-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <!-- أزرار التصفية + إضافة سورة -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="setSurahFilter('all')" id="filter-all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white">الكل (114)</button>
+              <button type="button" onclick="setSurahFilter('مكية')" id="filter-مكية" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-900">مكية</button>
+              <button type="button" onclick="setSurahFilter('مدنية')" id="filter-مدنية" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-900">مدنية</button>
+              <button
+                type="button"
+                onclick="openAdminModal('surah')"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25"
+              >
+                + إضافة سورة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- شبكة السور -->
+        <div id="surahsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+          <!-- يتم توليد الـ 114 سورة برمجياً -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- قسم الأذكار والأدعية والمسبحة الإلكترونية (يعمل بالكامل بدون إنترنت) -->
+    <section id="adhkarMainView" class="hidden space-y-4" aria-label="الأذكار والأدعية">
+      <div class="bg-[#071b17] border border-emerald-900/70 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">الأذكار والأدعية اليومية</h2>
+            <p class="text-xs text-emerald-300/80 mt-0.5">تعمل بالكامل بدون إنترنت • اضغط على أي بطاقة للعدّ التفاعلي</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="adhkarProgressBadge" class="text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
+              0 / 0 مكتمل
+            </span>
+            <button
+              type="button"
+              onclick="resetCurrentAdhkarCategory()"
+              class="px-3 py-1.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-emerald-200 text-xs font-bold"
+            >
+              إعادة العدّ
+            </button>
+          </div>
+        </div>
+
+        <!-- تبويبات فئات الأذكار والأدعية -->
+        <div id="adhkarTabsRow" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <!-- يتم توليد أزرار الفئات برمجياً -->
+        </div>
       </div>
 
-      <!-- شبكة السور -->
-      <div id="surahsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
-        <!-- يتم توليد الـ 114 سورة برمجياً -->
+      <!-- شبكة بطاقات الأذكار والأدعية -->
+      <div id="adhkarCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- يتم توليد البطاقات برمجياً -->
+      </div>
+
+      <!-- المسبحة الإلكترونية التفاعلية -->
+      <div id="tasbihView" class="hidden bg-[#071b17] border border-emerald-900/70 rounded-3xl p-5 sm:p-8 text-center space-y-5">
+        <div class="space-y-1">
+          <h3 class="text-lg font-extrabold text-amber-300">المسبحة الإلكترونية</h3>
+          <p class="text-xs text-emerald-300/80">اختر الذكر ثم اضغط على الدائرة للتسبيح (تُحفظ حصيلتك على جهازك)</p>
+        </div>
+
+        <!-- اختيار صيغة الذكر -->
+        <div class="max-w-lg mx-auto">
+          <select
+            id="tasbihPhraseSelect"
+            onchange="changeTasbihPhrase()"
+            class="w-full bg-[#04100e] border border-emerald-800 focus:border-amber-500 rounded-xl px-4 py-3 text-sm sm:text-base font-bold text-white outline-none text-center"
+          >
+            <option value="سبحان الله">سبحان الله</option>
+            <option value="الحمد لله">الحمد لله</option>
+            <option value="لا إله إلا الله">لا إله إلا الله</option>
+            <option value="الله أكبر">الله أكبر</option>
+            <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+            <option value="اللهم صلِّ وسلِّم على نبينا محمد">اللهم صلِّ وسلِّم على نبينا محمد</option>
+            <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده، سبحان الله العظيم</option>
+            <option value="لا حول ولا قوة إلا بالله العلي العظيم">لا حول ولا قوة إلا بالله العلي العظيم</option>
+          </select>
+        </div>
+
+        <!-- اختيار الهدف -->
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <button type="button" onclick="setTasbihTarget(33)" id="tasbihTarget-33" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-[#04100e]">الهدف: 33</button>
+          <button type="button" onclick="setTasbihTarget(100)" id="tasbihTarget-100" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-800">الهدف: 100</button>
+          <button type="button" onclick="setTasbihTarget(0)" id="tasbihTarget-0" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-800">مفتوح</button>
+        </div>
+
+        <!-- دائرة التسبيح الكبرى -->
+        <div class="flex flex-col items-center justify-center py-2">
+          <button
+            type="button"
+            onclick="incrementTasbih()"
+            class="tasbih-circle"
+            aria-label="اضغط للتسبيح"
+          >
+            <span id="tasbihCountDisplay" class="text-4xl font-extrabold text-amber-300 font-mono">0</span>
+            <span id="tasbihTargetLabel" class="text-xs text-emerald-200 font-bold mt-1">من 33</span>
+            <span class="text-[11px] text-emerald-300/80 mt-2">اضغط هنا</span>
+          </button>
+        </div>
+
+        <!-- إحصائيات وأزرار التصفير -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <div class="px-4 py-2 rounded-xl bg-[#04100e] border border-emerald-900 text-xs text-emerald-200 font-bold">
+            مجموع تسبيحاتك الكلي: <span id="tasbihTotalDisplay" class="text-amber-300 font-mono">0</span>
+          </div>
+          <button
+            type="button"
+            onclick="resetTasbihCurrent()"
+            class="px-4 py-2 rounded-xl bg-emerald-900/70 hover:bg-emerald-800 text-white text-xs font-bold border border-emerald-700"
+          >
+            تصفير العداد
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -636,13 +847,11 @@
 
       <!-- أزرار التحكم ومعلومات التلاوة -->
       <div class="flex items-center justify-between gap-2">
-        <!-- السورة والقارئ الحالي -->
         <div class="min-w-0 flex-1">
           <div id="playerSurahName" class="text-sm sm:text-base font-extrabold text-white truncate">اختر سورة للاستماع</div>
           <div id="playerReciterName" class="text-xs text-amber-300/90 truncate">مشاري راشد العفاسي</div>
         </div>
 
-        <!-- أزرار التشغيل الرئيسية -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
@@ -682,11 +891,10 @@
           </button>
         </div>
 
-        <!-- أدوات إضافية (المصحف، التكرار، السرعة) -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onclick="toggleMushafPanel()"
+            onclick="openMushafQuick()"
             class="p-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 text-amber-300 border border-emerald-700/50"
             title="فتح/إغلاق صفحات المصحف"
           >
@@ -818,12 +1026,12 @@
               <select id="surahNumberSelect" class="w-full bg-[#071b17] border border-emerald-800 rounded-xl px-3 py-2.5 text-sm text-white outline-none"></select>
             </div>
             <div>
-              <label class="block text-xs text-emerald-300 mb-1">رابط ملف الصوت المباشر (MP3)</label>
+              <label class="block text-xs text-emerald-300 mb-1">رابط ملف الصوت المباشر (MP3) — يظهر في جميع الجوالات</label>
               <input type="url" id="newSurahAudioUrl" dir="ltr" placeholder="https://example.com/001.mp3" class="w-full bg-[#071b17] border border-emerald-800 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-amber-500" />
             </div>
             <div>
-              <label class="block text-xs text-emerald-300 mb-1">أو رفع ملف صوتي من جهازك (للتجربة الفورية)</label>
-              <input type="file" id="newSurahAudioFile" accept="audio/*" class="w-full text-xs text-emerald-300 file:ml-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-800 file:text-white file:font-bold" />
+              <label class="block text-xs text-emerald-300 mb-1">أو اختيار ملف من جهازك (للتجربة على جهازك فقط مؤقتاً)</label>
+              <input type="file" id="newSurahAudioFile" accept="audio/*" class="w-full text-xs text-emerald-300" />
             </div>
             <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm">
               حفظ صوت السورة
@@ -831,28 +1039,25 @@
           </form>
         </div>
 
-        <!-- 3. تبويب إدارة والأمان (صورة المنصة + تنزيل نسخة Netlify + تغيير الرقم السري) -->
+        <!-- 3. تبويب إدارة والأمان -->
         <div id="adminPanel-security" class="hidden space-y-4">
           <!-- قسم صورة المنصة -->
           <div class="bg-[#04100e] p-4 rounded-2xl border border-emerald-900/70 text-center space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <h4 class="text-sm font-extrabold text-amber-300">صورة المنصة (أعلى عبارة صدقة جارية)</h4>
               <span id="cloudStatusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">
-                وضع محلي (استخدم تنزيل النسخة للنشر)
+                جاهز للنشر والتنزيل
               </span>
             </div>
 
             <img
               id="adminBrandPreview"
-              src="1000518419_2.jpg"
+              src="1000529194.jpg"
               alt="معاينة الصورة"
               onerror="handleBrandPhotoError(this)"
-              class="w-20 h-20 mx-auto rounded-2xl object-cover object-center bg-emerald-950 shadow-lg"
+              style="object-position: 50% 22%;"
+              class="w-20 h-20 mx-auto rounded-2xl object-cover bg-emerald-950 shadow-lg"
             />
-
-            <p class="text-xs text-emerald-300/80 leading-relaxed">
-              تغيير الصورة متاح للإدارة فقط. بعد اختيار صورتك، اضغط على زر <strong>تنزيل نسخة محدثة (Netlify)</strong> ورفع ملف <code class="text-amber-300">index.html</code> لتثبيت الصورة لجميع الزوار مع بقاء لوحة الإدارة مغلقة.
-            </p>
 
             <input type="file" id="adminPhotoInput" accept="image/*" class="hidden" onchange="handleAdminPhotoUpload(event)" />
 
@@ -865,14 +1070,55 @@
               </button>
             </div>
 
-            <div class="pt-1">
+            <div class="pt-1 space-y-2">
               <button
                 type="button"
                 onclick="downloadUpdatedSite()"
-                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-extrabold transition-colors"
+                class="w-full px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#04100e] text-xs sm:text-sm font-extrabold transition-colors"
               >
-                تنزيل نسخة محدثة (Netlify)
+                تنزيل نسخة محدثة (index.html)
               </button>
+              <p class="text-[11px] text-amber-200 leading-relaxed bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5 text-right">
+                <strong>تنبيه مهم للجوالات:</strong> عند رفع الملف إلى GitHub، تأكد أن اسمه <code class="font-mono text-white">index.html</code> بالضبط وليس <code class="font-mono text-rose-300">index (1).html</code> (احذف الملف القديم من مجلد التنزيلات في جوالك قبل التنزيل أو أعد تسميته إلى <code class="font-mono text-white">index.html</code> قبل الرفع).
+              </p>
+              <div id="buildVersionLabel" class="text-[10px] text-emerald-400/75 font-mono"></div>
+            </div>
+          </div>
+
+          <!-- قسم النشر المباشر على GitHub (اختياري) -->
+          <div class="bg-[#04100e] p-4 rounded-2xl border border-emerald-900/70 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="text-sm font-extrabold text-amber-300">النشر المباشر على GitHub (اختياري)</h4>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/70 text-emerald-300 font-bold">بضغطة زر</span>
+            </div>
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-xs text-emerald-300 mb-1">اسم المستودع (username/repo)</label>
+                <input type="text" id="ghRepoInput" dir="ltr" placeholder="omarelshafei11/1quran" class="w-full bg-[#071b17] border border-emerald-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs text-emerald-300 mb-1">الفرع (Branch)</label>
+                  <input type="text" id="ghBranchInput" dir="ltr" value="main" placeholder="main" class="w-full bg-[#071b17] border border-emerald-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-emerald-300 mb-1">مسار الملف</label>
+                  <input type="text" id="ghPathInput" dir="ltr" value="index.html" placeholder="index.html" class="w-full bg-[#071b17] border border-emerald-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-emerald-300 mb-1">رمز الوصول الشخصي (GitHub Token)</label>
+                <input type="password" id="ghTokenInput" dir="ltr" autocomplete="off" placeholder="ghp_xxxxxxxxxxxx" class="w-full bg-[#071b17] border border-emerald-800 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              </div>
+              <button
+                type="button"
+                id="btnPublishGithub"
+                onclick="publishToGitHub()"
+                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition-colors"
+              >
+                حفظ ونشر التعديلات على GitHub الآن
+              </button>
+              <div id="ghPublishStatus" class="hidden text-xs text-center font-bold py-1.5 px-3 rounded-xl"></div>
             </div>
           </div>
 
@@ -892,17 +1138,13 @@
                 class="w-full bg-[#071b17] border border-emerald-800 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
               />
             </div>
-            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-xl text-sm">
-              تحديث الرقم السري
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-[#04100e] font-extrabold py-2.5 rounded-xl text-sm">
+              حفظ الرقم السري الجديد
             </button>
           </form>
 
-          <!-- تسجيل الخروج من الإدارة -->
-          <button
-            type="button"
-            onclick="logoutAdmin()"
-            class="w-full py-2.5 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-300 border border-rose-500/30 text-xs font-bold"
-          >
+          <!-- زر قفل لوحة الإدارة -->
+          <button type="button" onclick="logoutAdmin()" class="w-full bg-rose-600/15 hover:bg-rose-600/25 text-rose-300 border border-rose-500/30 font-bold py-2.5 rounded-xl text-sm">
             قفل لوحة الإدارة والخروج
           </button>
         </div>
@@ -910,10 +1152,109 @@
     </div>
   </div>
 
-  <!-- عنصر الصوت المخفي (بدون تحميل مسبق لتسريع فتح الصفحة) -->
+  <!-- نافذة إرشاد التثبيت اليدوي (للآيفون أو المتصفحات التي لا تدعم التثبيت التلقائي) -->
+  <div id="pwaHelpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="w-full max-w-xs sm:max-w-lg bg-[#071b17] border border-emerald-800/80 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-emerald-900/80 flex items-center justify-between bg-[#051411]">
+        <h3 class="text-base font-extrabold text-amber-300">تثبيت التطبيق على جوالك</h3>
+        <button type="button" onclick="closePwaHelpModal()" class="p-2 rounded-xl text-emerald-300 hover:bg-emerald-900/70 hover:text-white">✕</button>
+      </div>
+      <div id="pwaHelpBody" class="p-5 space-y-3 text-sm text-emerald-100 leading-relaxed text-right">
+        <!-- يتم تعبئة الإرشادات حسب نوع الجوال تلقائياً -->
+      </div>
+      <div class="px-5 pb-4">
+        <button type="button" onclick="closePwaHelpModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm">
+          حسناً، فهمت
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إدارة وضع بدون إنترنت (حفظ المصحف والتلاوات على الجوال) -->
+  <div id="offlineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 overflow-y-auto">
+    <div class="w-full max-w-lg bg-[#071b17] border border-emerald-800/80 rounded-3xl shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-emerald-900/80 flex items-center justify-between bg-[#051411]">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+          </svg>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">التشغيل بدون نت (في أي مكان)</h3>
+        </div>
+        <button type="button" onclick="closeOfflineModal()" class="p-2 rounded-xl text-emerald-300 hover:bg-emerald-900/70 hover:text-white">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <!-- 1. قسم حفظ المصحف كاملاً للقراءة بدون نت -->
+        <div class="bg-[#04100e] p-4 rounded-2xl border border-emerald-900/70 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-amber-300">1. المصحف الشريف كاملاً (قراءة بدون نت)</h4>
+            <span id="offlineTextBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-900/70 text-emerald-300 font-bold">0 / 114 سورة</span>
+          </div>
+          <p class="text-xs text-emerald-300/80 leading-relaxed">
+            احفظ جميع سور وصفحات القرآن الكريم (114 سورة بالرسم العثماني) على جوالك بحجم خفيف جداً (~1.2 ميجا) لتقرأ في أي مكان بدون إنترنت.
+          </p>
+          <button
+            type="button"
+            id="btnDownloadFullMushaf"
+            onclick="downloadFullMushafOffline()"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition-colors"
+          >
+            تحميل المصحف كاملاً للقراءة بدون نت
+          </button>
+        </div>
+
+        <!-- 2. قسم حفظ التلاوات الصوتية للاستماع بدون نت -->
+        <div class="bg-[#04100e] p-4 rounded-2xl border border-emerald-900/70 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-amber-300">2. التلاوات الصوتية بدون نت</h4>
+            <span id="offlineAudioCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold">0 سورة محفوظة</span>
+          </div>
+          <p class="text-xs text-emerald-300/80 leading-relaxed">
+            يمكنك الضغط على أيقونة التحميل بجانب أي سورة لحفظها على جوالك، أو حفظ جزء عمّ كاملاً للقارئ المختار الآن (<span id="offlineCurrentReciterLabel" class="text-amber-300 font-bold"></span>):
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btnDownloadJuzAmma"
+              onclick="downloadJuzAmmaOffline()"
+              class="flex-1 bg-amber-500 hover:bg-amber-400 text-[#04100e] font-extrabold py-2.5 px-3 rounded-xl text-xs transition-colors"
+            >
+              حفظ جزء عمّ (النبأ – الناس) بدون نت
+            </button>
+          </div>
+
+          <!-- شريط التقدم عند تحميل عدة سور -->
+          <div id="offlineProgressWrap" class="hidden space-y-1.5 pt-1">
+            <div class="flex items-center justify-between text-[11px] text-emerald-200 font-bold">
+              <span id="offlineProgressText">جاري التحميل...</span>
+              <span id="offlineProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2 bg-emerald-950 rounded-full overflow-hidden border border-emerald-800">
+              <div id="offlineProgressBar" class="h-2 bg-amber-400 rounded-full transition-all" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- قائمة السور الصوتية المحفوظة -->
+          <div id="offlineSavedAudioList" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- زر مسح البيانات المحفوظة عند الرغبة -->
+        <button
+          type="button"
+          onclick="clearAllOfflineData()"
+          class="w-full bg-rose-600/15 hover:bg-rose-600/25 text-rose-300 border border-rose-500/30 font-bold py-2.5 rounded-xl text-xs"
+        >
+          مسح جميع التلاوات والصفحات المحفوظة من الجوال
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- عنصر الصوت المخفي -->
   <audio id="quranAudio" preload="none"></audio>
 
-  <!-- وحدة التخزين السحابي (تحميل كسول فقط عند توفر إعدادات Firebase حتى لا تبطئ الفتح على Netlify) -->
+  <!-- وحدة التخزين السحابي (تحميل كسول فقط عند توفر إعدادات Firebase) -->
   <script type="module">
     const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
     let db = null;
@@ -977,9 +1318,7 @@
               if (secSnap.exists() && secSnap.data().pinHash && callbacks.onPinHash) {
                 callbacks.onPinHash(secSnap.data().pinHash);
               }
-            } catch (readErr) {
-              console.warn("تعذر القراءة الأولية:", readErr);
-            }
+            } catch {}
 
             fsMod.onSnapshot(brandDocRef, (snap) => {
               if (snap.exists() && callbacks.onBrandPhoto) {
@@ -1000,8 +1339,7 @@
             }, () => {});
 
             return true;
-          } catch (err) {
-            console.warn("تعذر تهيئة التخزين السحابي:", err);
+          } catch {
             return false;
           }
         })();
@@ -1048,126 +1386,416 @@
     }
   </script>
 
-  <!-- المنطق الرئيسي للتطبيق -->
+  <!-- المنطق الرئيسي الكامل للتطبيق -->
   <script id="mainAppScript">
     // =========================================================================
-    // 1. الإعدادات المدمجة (يتم تحديثها تلقائياً عند تنزيل نسخة Netlify)
+    // 1. قراءة الإعدادات المدمجة بأمان من قالب JSON
     // =========================================================================
-    const EMBEDDED_BRAND_PHOTO = "1000518419_2.jpg";
-    const EMBEDDED_PIN_HASH = "";
-    const EMBEDDED_EXTRA_RECITERS = [];
-    const EMBEDDED_CUSTOM_SURAHS = {};
+    function readEmbeddedConfig() {
+      try {
+        const el = document.getElementById("embeddedAppConfig");
+        if (el && el.textContent) {
+          const parsed = JSON.parse(el.textContent);
+          if (parsed && typeof parsed === "object") return parsed;
+        }
+      } catch {}
+      return {
+        buildVersion: 1796420000000,
+        brandPhoto: "1000529194.jpg",
+        pinHash: "",
+        extraReciters: [],
+        customSurahs: {}
+      };
+    }
 
-    const DEFAULT_BRAND_PHOTO = "1000518419_2.jpg";
+    const EMBEDDED_CONFIG = readEmbeddedConfig();
+    const EMBEDDED_BUILD_VERSION = Number(EMBEDDED_CONFIG.buildVersion) || 0;
+    const EMBEDDED_BRAND_PHOTO = EMBEDDED_CONFIG.brandPhoto || "1000529194.jpg";
+    const EMBEDDED_PIN_HASH = EMBEDDED_CONFIG.pinHash || "";
+    const EMBEDDED_EXTRA_RECITERS = Array.isArray(EMBEDDED_CONFIG.extraReciters) ? EMBEDDED_CONFIG.extraReciters : [];
+    const EMBEDDED_CUSTOM_SURAHS = (EMBEDDED_CONFIG.customSurahs && typeof EMBEDDED_CONFIG.customSurahs === "object") ? EMBEDDED_CONFIG.customSurahs : {};
+
+    const DEFAULT_BRAND_PHOTO = "1000529194.jpg";
+    const FALLBACK_BRAND_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="100%" stop-color="#022c22"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="20" fill="url(#g)"/>
+        <circle cx="60" cy="60" r="42" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-opacity="0.7"/>
+        <text x="60" y="70" text-anchor="middle" font-size="38" fill="#fcd34d" font-family="serif">۞</text>
+      </svg>`
+    );
+
     const STORAGE_KEYS = {
-      photo: "os_quran_brand_photo_v2",
-      reciters: "os_quran_extra_reciters_v2",
-      customSurahs: "os_quran_custom_surahs_v2",
-      pinHash: "os_quran_admin_pin_hash_v2"
+      buildVersion: "os_quran_build_version_v3",
+      photo: "os_quran_brand_photo_v3",
+      reciters: "os_quran_extra_reciters_v3",
+      customSurahs: "os_quran_custom_surahs_v3",
+      pinHash: "os_quran_admin_pin_hash_v3",
+      ghConfig: "os_quran_gh_cfg_v1"
     };
 
     // =========================================================================
-    // 2. قائمة 10 من كبار القراء مع خوادم أساسية وخوادم بديلة عالمية
+    // 2. كبار القراء العشرة مع خوادم عالمية بديلة للعمل السريع في جميع الدول
     // =========================================================================
     const DEFAULT_RECITERS = [
-      { id: "afs", name: "مشاري راشد العفاسي", bio: "حفص عن عاصم - مرتل", server: "https://server8.mp3quran.net/afs/", fallback: "https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/" },
-      { id: "basit", name: "عبد الباسط عبد الصمد", bio: "حفص عن عاصم - مرتل", server: "https://server7.mp3quran.net/basit/", fallback: "https://download.quranicaudio.com/quran/abdul_basit_murattal/" },
-      { id: "minsh", name: "محمد صديق المنشاوي", bio: "حفص عن عاصم - مرتل", server: "https://server10.mp3quran.net/minsh/", fallback: "https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/" },
-      { id: "husr", name: "محمود خليل الحصري", bio: "حفص عن عاصم - مرتل", server: "https://server13.mp3quran.net/husr/", fallback: "https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/" },
-      { id: "maher", name: "ماهر المعيقلي", bio: "حفص عن عاصم - مرتل", server: "https://server12.mp3quran.net/maher/", fallback: "https://download.quranicaudio.com/quran/maher_256/" },
-      { id: "sds", name: "عبد الرحمن السديس", bio: "حفص عن عاصم - مرتل", server: "https://server11.mp3quran.net/sds/", fallback: "https://download.quranicaudio.com/quran/abdurrahmaan_as-sudays/" },
-      { id: "shur", name: "سعود الشريم", bio: "حفص عن عاصم - مرتل", server: "https://server7.mp3quran.net/shur/", fallback: "https://download.quranicaudio.com/quran/sa3ood_al-shuraym/" },
-      { id: "yasser", name: "ياسر الدوسري", bio: "حفص عن عاصم - مرتل", server: "https://server11.mp3quran.net/yasser/", fallback: "https://download.quranicaudio.com/quran/yasser_ad-dussary/" },
-      { id: "s_gmd", name: "سعد الغامدي", bio: "حفص عن عاصم - مرتل", server: "https://server7.mp3quran.net/s_gmd/", fallback: "https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/" },
-      { id: "qtm", name: "ناصر القطامي", bio: "حفص عن عاصم - مرتل", server: "https://server6.mp3quran.net/qtm/", fallback: "https://download.quranicaudio.com/quran/nasser_bin_ali_alqatami/" }
+      {
+        id: "alafasy",
+        name: "مشاري راشد العفاسي",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server8.mp3quran.net/afs/",
+          "https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/"
+        ]
+      },
+      {
+        id: "abdulbasit",
+        name: "عبد الباسط عبد الصمد",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server7.mp3quran.net/basit/",
+          "https://download.quranicaudio.com/quran/abdul_basit_murattal/"
+        ]
+      },
+      {
+        id: "minshawi",
+        name: "محمد صديق المنشاوي",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server10.mp3quran.net/minsh/",
+          "https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/"
+        ]
+      },
+      {
+        id: "husary",
+        name: "محمود خليل الحصري",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server13.mp3quran.net/husr/",
+          "https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/"
+        ]
+      },
+      {
+        id: "maher",
+        name: "ماهر المعيقلي",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server12.mp3quran.net/maher/",
+          "https://download.quranicaudio.com/quran/maher_256/"
+        ]
+      },
+      {
+        id: "sudais",
+        name: "عبد الرحمن السديس",
+        bio: "حفص عن عاصم • الحرم المكي",
+        servers: [
+          "https://server11.mp3quran.net/sds/",
+          "https://download.quranicaudio.com/quran/abdurrahmaan_as-sudays/"
+        ]
+      },
+      {
+        id: "shuraim",
+        name: "سعود الشريم",
+        bio: "حفص عن عاصم • الحرم المكي",
+        servers: [
+          "https://server7.mp3quran.net/shur/",
+          "https://download.quranicaudio.com/quran/sa3ood_al-shuraym/"
+        ]
+      },
+      {
+        id: "dosari",
+        name: "ياسر الدوسري",
+        bio: "حفص عن عاصم • الحرم المكي",
+        servers: [
+          "https://server11.mp3quran.net/yasser/",
+          "https://download.quranicaudio.com/quran/yasser_ad-dussary/"
+        ]
+      },
+      {
+        id: "ghamdi",
+        name: "سعد الغامدي",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server7.mp3quran.net/s_gmd/",
+          "https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/"
+        ]
+      },
+      {
+        id: "qatami",
+        name: "ناصر القطامي",
+        bio: "حفص عن عاصم • مرتل",
+        servers: [
+          "https://server6.mp3quran.net/qtm/",
+          "https://download.quranicaudio.com/quran/nasser_bin_ali_alqatami/"
+        ]
+      }
     ];
 
     // =========================================================================
-    // 3. المصحف الشريف كاملاً (114 سورة)
+    // 3. فهرس سور القرآن الكريم كاملاً (114 سورة)
     // =========================================================================
-    const ALL_SURAHS = [
-      [1,"الفاتحة",7,"مكية"],[2,"البقرة",286,"مدنية"],[3,"آل عمران",200,"مدنية"],[4,"النساء",176,"مدنية"],[5,"المائدة",120,"مدنية"],
-      [6,"الأنعام",165,"مكية"],[7,"الأعراف",206,"مكية"],[8,"الأنفال",75,"مدنية"],[9,"التوبة",129,"مدنية"],[10,"يونس",109,"مكية"],
-      [11,"هود",123,"مكية"],[12,"يوسف",111,"مكية"],[13,"الرعد",43,"مدنية"],[14,"إبراهيم",52,"مكية"],[15,"الحجر",99,"مكية"],
-      [16,"النحل",128,"مكية"],[17,"الإسراء",111,"مكية"],[18,"الكهف",110,"مكية"],[19,"مريم",98,"مكية"],[20,"طه",135,"مكية"],
-      [21,"الأنبياء",112,"مكية"],[22,"الحج",78,"مدنية"],[23,"المؤمنون",118,"مكية"],[24,"النور",64,"مدنية"],[25,"الفرقان",77,"مكية"],
-      [26,"الشعراء",227,"مكية"],[27,"النمل",93,"مكية"],[28,"القصص",88,"مكية"],[29,"العنكبوت",69,"مكية"],[30,"الروم",60,"مكية"],
-      [31,"لقمان",34,"مكية"],[32,"السجدة",30,"مكية"],[33,"الأحزاب",73,"مدنية"],[34,"سبأ",54,"مكية"],[35,"فاطر",45,"مكية"],
-      [36,"يس",83,"مكية"],[37,"الصافات",182,"مكية"],[38,"ص",88,"مكية"],[39,"الزمر",75,"مكية"],[40,"غافر",85,"مكية"],
-      [41,"فصلت",54,"مكية"],[42,"الشورى",53,"مكية"],[43,"الزخرف",89,"مكية"],[44,"الدخان",59,"مكية"],[45,"الجاثية",37,"مكية"],
-      [46,"الأحقاف",35,"مكية"],[47,"محمد",38,"مدنية"],[48,"الفتح",29,"مدنية"],[49,"الحجرات",18,"مدنية"],[50,"ق",45,"مكية"],
-      [51,"الذاريات",60,"مكية"],[52,"الطور",49,"مكية"],[53,"النجم",62,"مكية"],[54,"القمر",55,"مكية"],[55,"الرحمن",78,"مدنية"],
-      [56,"الواقعة",96,"مكية"],[57,"الحديد",29,"مدنية"],[58,"المجادلة",22,"مدنية"],[59,"الحشر",24,"مدنية"],[60,"الممتحنة",13,"مدنية"],
-      [61,"الصف",14,"مدنية"],[62,"الجمعة",11,"مدنية"],[63,"المنافقون",11,"مدنية"],[64,"التغابن",18,"مدنية"],[65,"الطلاق",12,"مدنية"],
-      [66,"التحريم",12,"مدنية"],[67,"الملك",30,"مكية"],[68,"القلم",52,"مكية"],[69,"الحاقة",52,"مكية"],[70,"المعارج",44,"مكية"],
-      [71,"نوح",28,"مكية"],[72,"الجن",28,"مكية"],[73,"المزمل",20,"مكية"],[74,"المدثر",56,"مكية"],[75,"القيامة",40,"مكية"],
-      [76,"الإنسان",31,"مدنية"],[77,"المرسلات",50,"مكية"],[78,"النبأ",40,"مكية"],[79,"النازعات",46,"مكية"],[80,"عبس",42,"مكية"],
-      [81,"التكوير",29,"مكية"],[82,"الانفطار",19,"مكية"],[83,"المطففين",36,"مكية"],[84,"الانشقاق",25,"مكية"],[85,"البروج",22,"مكية"],
-      [86,"الطارق",17,"مكية"],[87,"الأعلى",19,"مكية"],[88,"الغاشية",26,"مكية"],[89,"الفجر",30,"مكية"],[90,"البلد",20,"مكية"],
-      [91,"الشمس",15,"مكية"],[92,"الليل",21,"مكية"],[93,"الضحى",11,"مكية"],[94,"الشرح",8,"مكية"],[95,"التين",8,"مكية"],
-      [96,"العلق",19,"مكية"],[97,"القدر",5,"مكية"],[98,"البينة",8,"مدنية"],[99,"الزلزلة",8,"مدنية"],[100,"العاديات",11,"مكية"],
-      [101,"القارعة",11,"مكية"],[102,"التكاثر",8,"مكية"],[103,"العصر",3,"مكية"],[104,"الهمزة",9,"مكية"],[105,"الفيل",5,"مكية"],
-      [106,"قريش",4,"مكية"],[107,"الماعون",7,"مكية"],[108,"الكوثر",3,"مكية"],[109,"الكافرون",6,"مكية"],[110,"النصر",3,"مدنية"],
-      [111,"المسد",5,"مكية"],[112,"الإخلاص",4,"مكية"],[113,"الفلق",5,"مكية"],[114,"الناس",6,"مكية"]
-    ].map(([number, name, ayahs, type]) => ({ number, name, ayahs, type }));
+    const SURAHS_DATA = [
+      [1,"الفاتحة","مكية",7],[2,"البقرة","مدنية",286],[3,"آل عمران","مدنية",200],[4,"النساء","مدنية",176],
+      [5,"المائدة","مدنية",120],[6,"الأنعام","مكية",165],[7,"الأعراف","مكية",206],[8,"الأنفال","مدنية",75],
+      [9,"التوبة","مدنية",129],[10,"يونس","مكية",109],[11,"هود","مكية",123],[12,"يوسف","مكية",111],
+      [13,"الرعد","مدنية",43],[14,"إبراهيم","مكية",52],[15,"الحجر","مكية",99],[16,"النحل","مكية",128],
+      [17,"الإسراء","مكية",111],[18,"الكهف","مكية",110],[19,"مريم","مكية",98],[20,"طه","مكية",135],
+      [21,"الأنبياء","مكية",112],[22,"الحج","مدنية",78],[23,"المؤمنون","مكية",118],[24,"النور","مدنية",64],
+      [25,"الفرقان","مكية",77],[26,"الشعراء","مكية",227],[27,"النمل","مكية",93],[28,"القصص","مكية",88],
+      [29,"العنكبوت","مكية",69],[30,"الروم","مكية",60],[31,"لقمان","مكية",34],[32,"السجدة","مكية",30],
+      [33,"الأحزاب","مدنية",73],[34,"سبأ","مكية",54],[35,"فاطر","مكية",45],[36,"يس","مكية",83],
+      [37,"الصافات","مكية",182],[38,"ص","مكية",88],[39,"الزمر","مكية",75],[40,"غافر","مكية",85],
+      [41,"فصلت","مكية",54],[42,"الشورى","مكية",53],[43,"الزخرف","مكية",89],[44,"الدخان","مكية",59],
+      [45,"الجاثية","مكية",37],[46,"الأحقاف","مكية",35],[47,"محمد","مدنية",38],[48,"الفتح","مدنية",29],
+      [49,"الحجرات","مدنية",18],[50,"ق","مكية",45],[51,"الذاريات","مكية",60],[52,"الطور","مكية",49],
+      [53,"النجم","مكية",62],[54,"القمر","مكية",55],[55,"الرحمن","مدنية",78],[56,"الواقعة","مكية",96],
+      [57,"الحديد","مدنية",29],[58,"المجادلة","مدنية",22],[59,"الحشر","مدنية",24],[60,"الممتحنة","مدنية",13],
+      [61,"الصف","مدنية",14],[62,"الجمعة","مدنية",11],[63,"المنافقون","مدنية",11],[64,"التغابن","مدنية",18],
+      [65,"الطلاق","مدنية",12],[66,"التحريم","مدنية",12],[67,"الملك","مكية",30],[68,"القلم","مكية",52],
+      [69,"الحاقة","مكية",52],[70,"المعارج","مكية",44],[71,"نوح","مكية",28],[72,"الجن","مكية",28],
+      [73,"المزمل","مكية",20],[74,"المدثر","مكية",56],[75,"القيامة","مكية",40],[76,"الإنسان","مدنية",31],
+      [77,"المرسلات","مكية",50],[78,"النبأ","مكية",40],[79,"النازعات","مكية",46],[80,"عبس","مكية",42],
+      [81,"التكوير","مكية",29],[82,"الانفطار","مكية",19],[83,"المطففين","مكية",36],[84,"الانشقاق","مكية",25],
+      [85,"البروج","مكية",22],[86,"الطارق","مكية",17],[87,"الأعلى","مكية",19],[88,"الغاشية","مكية",26],
+      [89,"الفجر","مكية",30],[90,"البلد","مكية",20],[91,"الشمس","مكية",15],[92,"الليل","مكية",21],
+      [93,"الضحى","مكية",11],[94,"الشرح","مكية",8],[95,"التين","مكية",8],[96,"العلق","مكية",19],
+      [97,"القدر","مكية",5],[98,"البينة","مدنية",8],[99,"الزلزلة","مدنية",8],[100,"العاديات","مكية",11],
+      [101,"القارعة","مكية",11],[102,"التكاثر","مكية",8],[103,"العصر","مكية",3],[104,"الهمزة","مكية",9],
+      [105,"الفيل","مكية",5],[106,"قريش","مكية",4],[107,"الماعون","مكية",7],[108,"الكوثر","مكية",3],
+      [109,"الكافرون","مكية",6],[110,"النصر","مدنية",3],[111,"المسد","مكية",5],[112,"الإخلاص","مكية",4],
+      [113,"الفلق","مكية",5],[114,"الناس","مكية",6]
+    ].map(([number, name, type, ayahs]) => ({ number, name, type, ayahs }));
 
     // =========================================================================
-    // 4. حالة التطبيق
+    // 4. متغيرات الحالة العامة
     // =========================================================================
     let extraReciters = [];
     let customSurahs = {};
     let currentBrandPhotoUrl = EMBEDDED_BRAND_PHOTO || DEFAULT_BRAND_PHOTO;
-    let activeReciterId = DEFAULT_RECITERS[0].id;
-    let activeSurahNumber = null;
-    let currentSurahFilter = "all";
-
-    let isRepeat = false;
-    const speeds = [1, 1.25, 1.5, 0.75];
-    let speedIndex = 0;
-    let usedAudioFallback = false;
-
-    // حالة عارض صفحات المصحف
-    let mushafOpen = false;
-    let mushafDarkTheme = false;
-    let mushafViewAll = false;
-    let mushafAutoSync = true;
-    let mushafFontSize = 26;
-    let mushafPages = [];
-    let currentMushafPageIdx = 0;
-    const mushafCache = {};
-    let mushafFetchController = null;
-
-    // حالة الإدارة والأمان
-    let isAdminUnlocked = false;
     let adminPinHash = "";
+    let isAdminUnlocked = false;
+    let pendingAdminTab = "reciter";
 
-    const audio = document.getElementById("quranAudio");
+    let selectedReciterId = "alafasy";
+    let currentSurahNumber = null;
+    let currentSurahFilter = "all";
+    let isRepeat = false;
+    const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 0.75];
+    let speedIndex = 0;
+
+    let currentAudioCandidates = [];
+    let currentAudioCandidateIdx = 0;
+    let currentOfflineBlobUrl = null;
+    const savedOfflineAudioKeys = new Set();
+    let savedOfflineTextCount = 0;
+    let isBulkDownloading = false;
+
+    const OFFLINE_AUDIO_CACHE_NAME = "omarelshafei-quran-offline-audio-v1";
 
     // =========================================================================
-    // 5. دوال التشفير والأمان (الرقم السري مخفي ومشفّر تماماً)
+    // 4.5 قاعدة بيانات محلية (IndexedDB) لحفظ المصحف والتلاوات للعمل بدون نت
     // =========================================================================
-    async function hashPin(pinText) {
-      const clean = String(pinText || "").trim();
+    const OfflineDB = {
+      dbPromise: null,
+      open() {
+        if (this.dbPromise) return this.dbPromise;
+        this.dbPromise = new Promise((resolve, reject) => {
+          try {
+            if (!("indexedDB" in window)) {
+              reject(new Error("IndexedDB غير مدعوم"));
+              return;
+            }
+            const req = indexedDB.open("OmarElshafeiQuranOfflineDB", 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains("surahText")) {
+                db.createObjectStore("surahText", { keyPath: "number" });
+              }
+              if (!db.objectStoreNames.contains("surahAudio")) {
+                db.createObjectStore("surahAudio", { keyPath: "key" });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+        return this.dbPromise;
+      },
+      async getSurahText(number) {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve) => {
+            const tx = db.transaction("surahText", "readonly");
+            const req = tx.objectStore("surahText").get(Number(number));
+            req.onsuccess = () => resolve(req.result ? req.result.ayahs : null);
+            req.onerror = () => resolve(null);
+          });
+        } catch { return null; }
+      },
+      async saveSurahText(number, ayahs) {
+        try {
+          const db = await this.open();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction("surahText", "readwrite");
+            tx.objectStore("surahText").put({ number: Number(number), ayahs });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch {}
+      },
+      async saveAllSurahsText(surahsArray) {
+        const db = await this.open();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("surahText", "readwrite");
+          const store = tx.objectStore("surahText");
+          surahsArray.forEach((item) => store.put(item));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+      async countSurahText() {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve) => {
+            const tx = db.transaction("surahText", "readonly");
+            const req = tx.objectStore("surahText").count();
+            req.onsuccess = () => resolve(req.result || 0);
+            req.onerror = () => resolve(0);
+          });
+        } catch { return 0; }
+      },
+      async getSurahAudio(key) {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve) => {
+            const tx = db.transaction("surahAudio", "readonly");
+            const req = tx.objectStore("surahAudio").get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+        } catch { return null; }
+      },
+      async saveSurahAudio(record) {
+        const db = await this.open();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("surahAudio", "readwrite");
+          tx.objectStore("surahAudio").put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+      async deleteSurahAudio(key) {
+        try {
+          const db = await this.open();
+          await new Promise((resolve) => {
+            const tx = db.transaction("surahAudio", "readwrite");
+            tx.objectStore("surahAudio").delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch {}
+      },
+      async listSurahAudio() {
+        try {
+          const db = await this.open();
+          return await new Promise((resolve) => {
+            const tx = db.transaction("surahAudio", "readonly");
+            const req = tx.objectStore("surahAudio").getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          });
+        } catch { return []; }
+      },
+      async clearAll() {
+        try {
+          const db = await this.open();
+          await new Promise((resolve) => {
+            const tx = db.transaction(["surahText", "surahAudio"], "readwrite");
+            tx.objectStore("surahText").clear();
+            tx.objectStore("surahAudio").clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch {}
+      }
+    };
+
+    const mushafCache = new Map();
+    let mushafFetchController = null;
+    let mushafPages = [];
+    let mushafCurrentPageIdx = 0;
+    let mushafLoadedSurah = null;
+    let mushafAutoSync = true;
+    let mushafViewAll = false;
+    let mushafDarkTheme = false;
+    let mushafFontSize = 28;
+
+    const audioEl = document.getElementById("quranAudio");
+
+    // =========================================================================
+    // 5. دوال التخزين الآمن والتشفير والإشعارات
+    // =========================================================================
+    function safeGetLocal(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetLocal(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
+    function showToast(msg, type = "success") {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastText");
+      if (!toast || !text) return;
+
+      text.textContent = msg;
+      if (type === "error") {
+        toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2.5 px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold transition-all max-w-[92vw] bg-rose-950/95 border-rose-500/50 text-rose-200";
+        icon.textContent = "⚠️";
+      } else {
+        toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2.5 px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold transition-all max-w-[92vw] bg-emerald-950/95 border-emerald-500/50 text-emerald-100";
+        icon.textContent = "✓";
+      }
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3600);
+    }
+
+    async function hashPin(str) {
+      const clean = String(str || "").trim();
       try {
         if (window.crypto && window.crypto.subtle) {
-          const data = new TextEncoder().encode("os_quran_salt::" + clean);
+          const data = new TextEncoder().encode(clean);
           const buf = await crypto.subtle.digest("SHA-256", data);
           return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
         }
-      } catch (e) {}
-      // بديل مشفّر في حال عدم توفر crypto.subtle
-      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      } catch {}
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
       for (let i = 0; i < clean.length; i++) {
-        const ch = clean.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 2654435761);
-        h2 = Math.imul(h2 ^ ch, 1597334677);
+        const c = clean.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 16777619);
+        h2 = Math.imul(h2 ^ (c + i), 2246822519);
       }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      return "fb_" + (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
     }
 
     async function initAdminPinHash() {
+      const savedBuild = Number(safeGetLocal(STORAGE_KEYS.buildVersion) || 0);
+      if (EMBEDDED_PIN_HASH && EMBEDDED_BUILD_VERSION >= savedBuild) {
+        adminPinHash = EMBEDDED_PIN_HASH;
+        safeSetLocal(STORAGE_KEYS.pinHash, EMBEDDED_PIN_HASH);
+        return;
+      }
       const savedLocal = safeGetLocal(STORAGE_KEYS.pinHash);
       if (savedLocal) {
         adminPinHash = savedLocal;
@@ -1177,140 +1805,183 @@
         adminPinHash = EMBEDDED_PIN_HASH;
         return;
       }
-      // توليد البصمة المشفرة الافتراضية برمجياً دون كتابة الرقم السري كنص ظاهر
       const encoded = [103, 101, 100, 102, 100, 108, 109, 102];
       const seed = encoded.map((n) => String.fromCharCode(n ^ 85)).join("");
       adminPinHash = await hashPin(seed);
     }
 
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function pad3(num) {
+      return String(num).padStart(3, "0");
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
     // =========================================================================
-    // 6. أدوات مساعدة للتخزين والإشعارات
+    // 6. إدارة صورة المنصة (مقفلة عن الزوار، التعديل من الإدارة فقط)
     // =========================================================================
-    function safeGetLocal(key) {
-      try {
-        return localStorage.getItem(key);
-      } catch {
-        return null;
-      }
-    }
-
-    function safeSetLocal(key, value) {
-      try {
-        localStorage.setItem(key, value);
-      } catch {}
-    }
-
-    let toastTimer = null;
-    function showToast(message, type = "success") {
-      const toast = document.getElementById("toast");
-      const textEl = document.getElementById("toastText");
-      const iconEl = document.getElementById("toastIcon");
-      textEl.textContent = message;
-
-      if (type === "error") {
-        toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2.5 px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold max-w-[92vw] bg-rose-950/95 border-rose-500/50 text-rose-200";
-        iconEl.textContent = "⚠️";
-      } else {
-        toast.className = "fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-2.5 px-5 py-3 rounded-2xl shadow-2xl border text-sm font-bold max-w-[92vw] bg-emerald-950/95 border-emerald-500/50 text-emerald-200";
-        iconEl.textContent = "✓";
-      }
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 3000);
-    }
-
-    function handleBrandPhotoError(img) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = "1";
-      img.src = "https://placehold.co/120x120/064e3b/fcd34d?text=%D8%B9%D9%85%D8%B1";
+    function handleBrandPhotoError(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === "1") return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src = FALLBACK_BRAND_SVG;
     }
 
     function applyBrandPhoto(url) {
-      const finalUrl = url || DEFAULT_BRAND_PHOTO;
-      currentBrandPhotoUrl = finalUrl;
-      const mainImg = document.getElementById("brandPhotoImg");
-      const previewImg = document.getElementById("adminBrandPreview");
-      if (mainImg) {
-        delete mainImg.dataset.fallbackApplied;
-        mainImg.src = finalUrl;
-      }
-      if (previewImg) {
-        delete previewImg.dataset.fallbackApplied;
-        previewImg.src = finalUrl;
+      const target = url || DEFAULT_BRAND_PHOTO;
+      currentBrandPhotoUrl = target;
+      ["brandPhotoImg", "adminBrandPreview"].forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.removeAttribute("data-fallback-applied");
+          img.src = target;
+        }
+      });
+    }
+
+    function compressImageToDataUrl(file, maxSize = 320, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ملف صورة غير صالح"));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else if (height >= width && height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAdminPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 320, 0.8);
+        applyBrandPhoto(dataUrl);
+        safeSetLocal(STORAGE_KEYS.photo, dataUrl);
+
+        let cloudSaved = false;
+        if (window.cloudStore && window.cloudStore.isReady) {
+          cloudSaved = await window.cloudStore.saveBrandPhoto(dataUrl);
+        }
+
+        if (cloudSaved) {
+          showToast("تم حفظ الصورة سحابياً وستظهر للجميع!");
+        } else {
+          showToast("تم تجهيز الصورة! اضغط الآن (تنزيل نسخة محدثة index.html) وارفعها إلى GitHub");
+        }
+      } catch {
+        showToast("تعذر معالجة الصورة، اختر صورة أخرى", "error");
+      } finally {
+        event.target.value = "";
       }
     }
 
+    async function resetBrandPhoto() {
+      applyBrandPhoto(DEFAULT_BRAND_PHOTO);
+      safeSetLocal(STORAGE_KEYS.photo, "");
+      if (window.cloudStore && window.cloudStore.isReady) {
+        try { await window.cloudStore.saveBrandPhoto(""); } catch {}
+      }
+      showToast("تمت استعادة الصورة الافتراضية");
+    }
+
+    // =========================================================================
+    // 7. القراء والسور وعرض الواجهة
+    // =========================================================================
     function getAllReciters() {
       return [...DEFAULT_RECITERS, ...extraReciters];
     }
 
-    function getActiveReciter() {
+    function getCurrentReciter() {
       const all = getAllReciters();
-      return all.find((r) => r.id === activeReciterId) || all[0];
+      return all.find((r) => r.id === selectedReciterId) || all[0];
     }
 
-    function getSurahAudioUrl(reciter, surahNumber, useFallback = false) {
-      const custom = customSurahs[reciter.id] && customSurahs[reciter.id][surahNumber];
-      if (custom && custom.url && !useFallback) return custom.url;
-      const targetServer = useFallback ? reciter.fallback : reciter.server;
-      if (targetServer) {
-        const base = targetServer.endsWith("/") ? targetServer : targetServer + "/";
-        const padded = String(surahNumber).padStart(3, "0");
-        return `${base}${padded}.mp3`;
-      }
-      return "";
-    }
-
-    // =========================================================================
-    // 7. عرض القراء والسور
-    // =========================================================================
     function renderReciters() {
       const grid = document.getElementById("recitersGrid");
+      const badge = document.getElementById("recitersCountBadge");
+      if (!grid) return;
+
       const all = getAllReciters();
-      document.getElementById("recitersCountBadge").textContent = `${all.length} قراء`;
+      if (badge) badge.textContent = `${all.length} قارئ`;
 
       grid.innerHTML = all.map((r) => {
-        const isSelected = r.id === activeReciterId;
+        const active = r.id === selectedReciterId;
+        const cardCls = active
+          ? "bg-emerald-800/80 border-amber-400/80 shadow-lg shadow-amber-500/10"
+          : "bg-[#071b17] border-emerald-900/70 hover:bg-[#09221d] hover:border-emerald-700";
+        const nameCls = active ? "text-amber-300" : "text-white";
+        const avatarCls = active ? "bg-amber-500 text-[#04100e]" : "bg-emerald-950 text-amber-400 border border-emerald-800";
+
         return `
           <button
             type="button"
-            onclick="selectReciter('${r.id}')"
-            class="snap-start shrink-0 text-right px-4 py-3 rounded-2xl border transition-all min-w-[165px] max-w-[210px] ${
-              isSelected
-                ? "bg-emerald-800/80 border-amber-400 shadow-lg shadow-amber-500/10"
-                : "bg-[#071b17] border-emerald-900/70 hover:border-emerald-700"
-            }"
+            onclick="selectReciter('${escapeHtml(r.id)}')"
+            class="snap-start shrink-0 min-w-[165px] max-w-[210px] text-right p-3 rounded-2xl border transition-all flex items-center gap-2.5 ${cardCls}"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-extrabold ${isSelected ? "text-amber-300" : "text-white"} truncate">${r.name}</span>
-              ${isSelected ? '<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>' : ""}
+            <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm ${avatarCls}">
+              ${escapeHtml(r.name.trim().charAt(0))}
             </div>
-            <div class="text-[11px] text-emerald-300/75 truncate mt-0.5">${r.bio || "تلاوة مرتلة"}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs sm:text-sm font-extrabold truncate ${nameCls}">${escapeHtml(r.name)}</div>
+              <div class="text-[11px] text-emerald-300/75 truncate mt-0.5">${escapeHtml(r.bio || "حفص عن عاصم")}</div>
+            </div>
           </button>
         `;
       }).join("");
+
+      const rec = getCurrentReciter();
+      const playerRecEl = document.getElementById("playerReciterName");
+      if (playerRecEl && rec) playerRecEl.textContent = rec.name;
     }
 
-    function selectReciter(reciterId) {
-      activeReciterId = reciterId;
-      const reciter = getActiveReciter();
-      document.getElementById("playerReciterName").textContent = reciter.name;
+    function selectReciter(id) {
+      selectedReciterId = id;
       renderReciters();
       renderSurahs();
-      if (activeSurahNumber) {
-        playSurah(activeSurahNumber, false);
+      if (currentSurahNumber !== null) {
+        playSurah(currentSurahNumber, false);
+      } else {
+        const rec = getCurrentReciter();
+        showToast(`تم اختيار القارئ: ${rec.name}`);
       }
     }
 
-    function setSurahFilter(filter) {
-      currentSurahFilter = filter;
-      ["all", "مكية", "مدنية"].forEach((f) => {
-        const btn = document.getElementById(`filter-${f}`);
+    function setSurahFilter(filterVal) {
+      currentSurahFilter = filterVal;
+      ["all", "مكية", "مدنية"].forEach((key) => {
+        const btn = document.getElementById(`filter-${key}`);
         if (!btn) return;
-        if (f === filter) {
+        if (key === filterVal) {
           btn.className = "filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white";
         } else {
           btn.className = "filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-900";
@@ -1321,60 +1992,91 @@
 
     function renderSurahs() {
       const grid = document.getElementById("surahsGrid");
-      const query = (document.getElementById("surahSearch").value || "").trim().toLowerCase();
+      if (!grid) return;
 
-      const filtered = ALL_SURAHS.filter((s) => {
+      const query = (document.getElementById("surahSearch")?.value || "").trim().toLowerCase();
+      const filtered = SURAHS_DATA.filter((s) => {
         if (currentSurahFilter !== "all" && s.type !== currentSurahFilter) return false;
         if (!query) return true;
-        return s.name.includes(query) || String(s.number) === query;
+        return s.name.includes(query) || String(s.number) === query || `سورة ${s.name}`.includes(query);
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-emerald-400/70 text-sm">لا توجد سورة مطابقة للبحث.</div>`;
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 text-emerald-300/80 bg-[#071b17] rounded-2xl border border-emerald-900/60">
+            لم يتم العثور على سورة مطابقة للبحث.
+          </div>
+        `;
         return;
       }
 
       grid.innerHTML = filtered.map((s) => {
-        const isPlaying = activeSurahNumber === s.number;
+        const isCurrent = currentSurahNumber === s.number;
+        const offlineKey = `${selectedReciterId}_${s.number}`;
+        const isSavedOffline = savedOfflineAudioKeys.has(offlineKey);
+        const cardCls = isCurrent
+          ? "bg-emerald-900/50 border-amber-400/80 shadow-md"
+          : "bg-[#071b17] border-emerald-900/70 hover:bg-[#09221d] hover:border-emerald-700";
+        const numCls = isCurrent
+          ? "bg-amber-500 text-[#04100e]"
+          : "bg-emerald-950 text-amber-300 border border-emerald-800 group-hover:bg-amber-500 group-hover:text-[#04100e]";
+        const dlBtnCls = isSavedOffline
+          ? "bg-emerald-600 text-white border-emerald-500/50"
+          : "bg-emerald-950/80 hover:bg-emerald-800 text-emerald-300 border-emerald-800/70";
+
         return `
-          <div
-            onclick="playSurah(${s.number}, true)"
-            class="surah-card group cursor-pointer rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 ${
-              isPlaying
-                ? "bg-emerald-900/50 border-amber-400/80 shadow-lg shadow-amber-500/10"
-                : "bg-[#071b17] border-emerald-900/70 hover:border-emerald-700 hover:bg-[#09221d]"
-            }"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                isPlaying ? "bg-amber-400 text-[#04100e]" : "bg-emerald-950 text-amber-300 border border-emerald-800"
-              }">
+          <div class="surah-card group flex items-center justify-between gap-2 p-3 rounded-2xl border transition-all ${cardCls}">
+            <button
+              type="button"
+              onclick="playSurah(${s.number}, true)"
+              class="flex items-center gap-3 min-w-0 flex-1 text-right"
+            >
+              <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm transition-colors ${numCls}">
                 ${s.number}
               </div>
-              <div class="min-w-0">
-                <div class="font-extrabold text-sm sm:text-base text-white truncate">سورة ${s.name}</div>
-                <div class="text-[11px] text-emerald-300/75">${s.type} • ${s.ayahs} آية</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm sm:text-base font-extrabold text-white truncate">سورة ${s.name}</div>
+                <div class="text-[11px] text-emerald-300/80 flex items-center gap-2 mt-0.5">
+                  <span>${s.type}</span>
+                  <span>•</span>
+                  <span>${s.ayahs} آية</span>
+                  ${isSavedOffline ? '<span class="text-emerald-400 font-bold">• بدون نت ✓</span>' : ''}
+                </div>
               </div>
-            </div>
+            </button>
 
             <div class="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onclick="event.stopPropagation(); openSurahMushafOnly(${s.number})"
+                onclick="toggleSaveSurahOffline(${s.number})"
+                class="p-2 rounded-xl border transition-colors ${dlBtnCls}"
+                title="${isSavedOffline ? 'محفوظ للاستماع بدون نت' : 'حفظ السورة للاستماع بدون نت'}"
+              >
+                ${isSavedOffline
+                  ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>'
+                  : '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>'
+                }
+              </button>
+              <button
+                type="button"
+                onclick="openMushafForSurah(${s.number})"
                 class="p-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-800 text-amber-300 border border-emerald-800/70"
-                title="قراءة السورة في المصحف"
+                title="قراءة صفحات السورة"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </button>
-              <div class="w-8 h-8 rounded-full flex items-center justify-center ${
-                isPlaying ? "bg-amber-400 text-[#04100e]" : "bg-emerald-900/70 text-emerald-200 group-hover:bg-amber-500 group-hover:text-[#04100e]"
-              }">
+              <button
+                type="button"
+                onclick="playSurah(${s.number}, true)"
+                class="p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-[#04100e] border border-amber-500/30 transition-colors"
+                title="تشغيل التلاوة"
+              >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5v14l11-7z" />
                 </svg>
-              </div>
+              </button>
             </div>
           </div>
         `;
@@ -1382,229 +2084,259 @@
     }
 
     // =========================================================================
-    // 8. المشغّل الصوتي
+    // 8. المشغّل الصوتي والتبديل التلقائي بين الخوادم العالمية
     // =========================================================================
-    function playSurah(surahNumber, openMushaf = true) {
-      const surah = ALL_SURAHS.find((s) => s.number === surahNumber);
-      const reciter = getActiveReciter();
+    function getAudioCandidates(reciter, surahNum) {
+      const list = [];
+      const customKey = `${reciter.id}_${surahNum}`;
+      if (customSurahs[customKey]) {
+        list.push(customSurahs[customKey]);
+      }
+      const file = `${pad3(surahNum)}.mp3`;
+      const servers = Array.isArray(reciter.servers)
+        ? reciter.servers
+        : (reciter.server ? [reciter.server] : []);
+      servers.forEach((srv) => {
+        if (!srv) return;
+        const clean = srv.endsWith("/") ? srv : srv + "/";
+        list.push(clean + file);
+      });
+      return list;
+    }
+
+    function updatePlayPauseUI(isPlaying) {
+      const playIcon = document.getElementById("playIcon");
+      const pauseIcon = document.getElementById("pauseIcon");
+      if (!playIcon || !pauseIcon) return;
+      if (isPlaying) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+      } else {
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+      }
+    }
+
+    async function playSurah(surahNumber, openMushaf = true) {
+      const surah = SURAHS_DATA.find((s) => s.number === surahNumber);
+      const reciter = getCurrentReciter();
       if (!surah || !reciter) return;
 
-      const audioUrl = getSurahAudioUrl(reciter, surahNumber, false);
-      if (!audioUrl) {
-        showToast("لا يوجد رابط صوتي لهذه السورة لهذا القارئ بعد", "error");
-        return;
-      }
-
-      activeSurahNumber = surahNumber;
-      usedAudioFallback = false;
+      currentSurahNumber = surahNumber;
       document.getElementById("playerSurahName").textContent = `سورة ${surah.name}`;
       document.getElementById("playerReciterName").textContent = reciter.name;
-
-      audio.src = audioUrl;
-      audio.playbackRate = speeds[speedIndex];
-      audio.play().catch(() => {
-        updatePlayPauseIcons(false);
-      });
-
       renderSurahs();
 
       if (openMushaf) {
-        mushafOpen = true;
-        document.getElementById("mushafSection").classList.remove("hidden");
-        loadMushafSurah(surahNumber);
-        document.getElementById("mushafSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else if (mushafOpen) {
-        loadMushafSurah(surahNumber);
+        openMushafForSurah(surahNumber);
       }
+
+      // 1. فحص وجود السورة محفوظة محلياً للعمل بدون إنترنت أولاً
+      const offlineKey = `${reciter.id}_${surahNumber}`;
+      const offlineRecord = await OfflineDB.getSurahAudio(offlineKey);
+      if (offlineRecord && offlineRecord.blob) {
+        if (currentOfflineBlobUrl) {
+          URL.revokeObjectURL(currentOfflineBlobUrl);
+          currentOfflineBlobUrl = null;
+        }
+        currentOfflineBlobUrl = URL.createObjectURL(offlineRecord.blob);
+        currentAudioCandidates = [currentOfflineBlobUrl];
+        currentAudioCandidateIdx = 0;
+        loadAndPlayCandidate();
+        return;
+      }
+
+      currentAudioCandidates = getAudioCandidates(reciter, surahNumber);
+      currentAudioCandidateIdx = 0;
+
+      if (currentAudioCandidates.length === 0) {
+        showToast("لا يوجد رابط صوتي لهذه السورة لدى هذا القارئ بعد", "error");
+        return;
+      }
+
+      loadAndPlayCandidate();
     }
 
-    function openSurahMushafOnly(surahNumber) {
-      mushafOpen = true;
-      document.getElementById("mushafSection").classList.remove("hidden");
-      loadMushafSurah(surahNumber);
-      document.getElementById("mushafSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    function loadAndPlayCandidate() {
+      const url = currentAudioCandidates[currentAudioCandidateIdx];
+      if (!url) {
+        updatePlayPauseUI(false);
+        showToast("تعذر تحميل صوت السورة حالياً، جرب قارئاً آخر", "error");
+        return;
+      }
+      audioEl.src = url;
+      audioEl.playbackRate = PLAYBACK_SPEEDS[speedIndex];
+      audioEl.play().then(() => {
+        updatePlayPauseUI(true);
+      }).catch(() => {});
     }
 
     function togglePlayPause() {
-      if (!activeSurahNumber) {
+      if (currentSurahNumber === null) {
         playSurah(1, true);
         return;
       }
-      if (audio.paused) {
-        audio.play().catch(() => {});
+      if (audioEl.paused) {
+        audioEl.play().then(() => updatePlayPauseUI(true)).catch(() => {});
       } else {
-        audio.pause();
+        audioEl.pause();
+        updatePlayPauseUI(false);
       }
     }
 
-    function updatePlayPauseIcons(isPlaying) {
-      document.getElementById("playIcon").classList.toggle("hidden", isPlaying);
-      document.getElementById("pauseIcon").classList.toggle("hidden", !isPlaying);
-    }
-
     function playNextSurah() {
-      const next = activeSurahNumber ? (activeSurahNumber >= 114 ? 1 : activeSurahNumber + 1) : 1;
-      playSurah(next, mushafOpen);
+      const next = currentSurahNumber === null ? 1 : (currentSurahNumber >= 114 ? 1 : currentSurahNumber + 1);
+      playSurah(next, !document.getElementById("mushafSection").classList.contains("hidden"));
     }
 
     function playPrevSurah() {
-      const prev = activeSurahNumber ? (activeSurahNumber <= 1 ? 114 : activeSurahNumber - 1) : 1;
-      playSurah(prev, mushafOpen);
+      const prev = currentSurahNumber === null ? 1 : (currentSurahNumber <= 1 ? 114 : currentSurahNumber - 1);
+      playSurah(prev, !document.getElementById("mushafSection").classList.contains("hidden"));
+    }
+
+    function seekAudio(percent) {
+      if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+      audioEl.currentTime = (Number(percent) / 100) * audioEl.duration;
     }
 
     function toggleRepeat() {
       isRepeat = !isRepeat;
       const btn = document.getElementById("repeatBtn");
-      btn.className = isRepeat
-        ? "hidden sm:inline-flex p-2 rounded-xl bg-amber-500 text-[#04100e]"
-        : "hidden sm:inline-flex p-2 rounded-xl bg-emerald-900/50 hover:bg-emerald-800 text-emerald-300";
+      if (btn) {
+        btn.className = isRepeat
+          ? "hidden sm:inline-flex p-2 rounded-xl bg-amber-500 text-[#04100e]"
+          : "hidden sm:inline-flex p-2 rounded-xl bg-emerald-900/50 hover:bg-emerald-800 text-emerald-300";
+      }
       showToast(isRepeat ? "تم تفعيل تكرار السورة" : "تم إيقاف التكرار");
     }
 
     function cycleSpeed() {
-      speedIndex = (speedIndex + 1) % speeds.length;
-      const spd = speeds[speedIndex];
-      audio.playbackRate = spd;
-      document.getElementById("speedBtn").textContent = `${spd}x`;
+      speedIndex = (speedIndex + 1) % PLAYBACK_SPEEDS.length;
+      const spd = PLAYBACK_SPEEDS[speedIndex];
+      audioEl.playbackRate = spd;
+      const btn = document.getElementById("speedBtn");
+      if (btn) btn.textContent = `${spd}x`;
     }
 
-    function seekAudio(percent) {
-      if (!audio.duration || isNaN(audio.duration)) return;
-      audio.currentTime = (percent / 100) * audio.duration;
-    }
+    audioEl.addEventListener("play", () => updatePlayPauseUI(true));
+    audioEl.addEventListener("pause", () => updatePlayPauseUI(false));
 
-    function formatTime(seconds) {
-      if (!seconds || isNaN(seconds)) return "00:00";
-      const hrs = Math.floor(seconds / 3600);
-      const mins = Math.floor((seconds % 3600) / 60);
-      const secs = Math.floor(seconds % 60);
-      if (hrs > 0) {
-        return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-      }
-      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    }
-
-    audio.addEventListener("play", () => updatePlayPauseIcons(true));
-    audio.addEventListener("pause", () => updatePlayPauseIcons(false));
-
-    audio.addEventListener("timeupdate", () => {
-      const cur = audio.currentTime || 0;
-      const dur = audio.duration || 0;
-      document.getElementById("currentTimeLabel").textContent = formatTime(cur);
-      document.getElementById("durationLabel").textContent = formatTime(dur);
-      if (dur > 0) {
-        document.getElementById("seekBar").value = (cur / dur) * 100;
-        // مزامنة تقليب صفحات المصحف تلقائياً مع تقدم التلاوة
-        if (mushafOpen && mushafAutoSync && !mushafViewAll && mushafPages.length > 1) {
-          const targetIdx = Math.min(mushafPages.length - 1, Math.floor((cur / dur) * mushafPages.length));
-          if (targetIdx !== currentMushafPageIdx) {
-            currentMushafPageIdx = targetIdx;
-            renderCurrentMushafPage();
-          }
-        }
+    audioEl.addEventListener("error", () => {
+      if (currentAudioCandidateIdx + 1 < currentAudioCandidates.length) {
+        currentAudioCandidateIdx++;
+        loadAndPlayCandidate();
+      } else {
+        updatePlayPauseUI(false);
       }
     });
 
-    audio.addEventListener("ended", () => {
-      if (isRepeat) {
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
+    audioEl.addEventListener("ended", () => {
+      if (isRepeat && currentSurahNumber !== null) {
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
       } else {
         playNextSurah();
       }
     });
 
-    audio.addEventListener("error", () => {
-      if (!activeSurahNumber) return;
-      // التبديل تلقائياً للخادم العالمي البديل في حال تعذر الخادم الأساسي أو حجبه في أي دولة
-      if (!usedAudioFallback) {
-        const reciter = getActiveReciter();
-        const fallbackUrl = getSurahAudioUrl(reciter, activeSurahNumber, true);
-        if (fallbackUrl && fallbackUrl !== audio.src) {
-          usedAudioFallback = true;
-          audio.src = fallbackUrl;
-          audio.playbackRate = speeds[speedIndex];
-          audio.play().catch(() => {});
-          return;
+    audioEl.addEventListener("timeupdate", () => {
+      const cur = audioEl.currentTime || 0;
+      const dur = audioEl.duration || 0;
+      document.getElementById("currentTimeLabel").textContent = formatTime(cur);
+      document.getElementById("durationLabel").textContent = formatTime(dur);
+      const seekBar = document.getElementById("seekBar");
+      if (seekBar && dur > 0) {
+        seekBar.value = ((cur / dur) * 100).toFixed(1);
+      }
+
+      if (
+        mushafAutoSync &&
+        !mushafViewAll &&
+        mushafLoadedSurah === currentSurahNumber &&
+        mushafPages.length > 1 &&
+        dur > 0
+      ) {
+        const ratio = Math.min(0.9999, Math.max(0, cur / dur));
+        const targetIdx = Math.floor(ratio * mushafPages.length);
+        if (targetIdx !== mushafCurrentPageIdx) {
+          mushafCurrentPageIdx = targetIdx;
+          renderCurrentMushafPage();
         }
       }
-      showToast("تعذر تحميل الصوت لهذا القارئ، جرب قارئاً آخر", "error");
     });
 
     // =========================================================================
-    // 9. عارض صفحات المصحف الشريف (مع خادم بديل عالمي)
+    // 9. عارض صفحات المصحف الشريف بالرسم العثماني (مع خوادم بديلة)
     // =========================================================================
     function toggleMushafPanel() {
-      mushafOpen = !mushafOpen;
       const sec = document.getElementById("mushafSection");
-      sec.classList.toggle("hidden", !mushafOpen);
-      if (mushafOpen) {
-        const targetSurah = activeSurahNumber || 1;
-        loadMushafSurah(targetSurah);
-        sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (sec.classList.contains("hidden")) {
+        openMushafForSurah(currentSurahNumber || 1);
+      } else {
+        closeMushafPanel();
+      }
+    }
+
+    function openMushafQuick() {
+      const wasInAdhkar = currentMainSection === "adhkar";
+      switchMainSection("quran");
+      if (wasInAdhkar) {
+        openMushafForSurah(currentSurahNumber || 1);
+      } else {
+        toggleMushafPanel();
       }
     }
 
     function closeMushafPanel() {
-      mushafOpen = false;
-      document.getElementById("mushafSection").classList.add("hidden");
-    }
-
-    function toggleMushafTheme() {
-      mushafDarkTheme = !mushafDarkTheme;
       const sec = document.getElementById("mushafSection");
-      const btn = document.getElementById("btnMushafTheme");
-      if (mushafDarkTheme) {
-        sec.classList.remove("mushaf-paper");
-        sec.classList.add("mushaf-dark");
-        btn.textContent = "ورقي";
-      } else {
-        sec.classList.remove("mushaf-dark");
-        sec.classList.add("mushaf-paper");
-        btn.textContent = "ليلي";
+      if (sec) sec.classList.add("hidden");
+    }
+
+    async function fetchSurahAyahsWithFallback(surahNum, signal) {
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`, { signal });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.data && Array.isArray(json.data.ayahs)) {
+            return json.data.ayahs.map((a) => ({
+              numberInSurah: a.numberInSurah,
+              text: a.text,
+              page: a.page || 1,
+              juz: a.juz || 1
+            }));
+          }
+        }
+      } catch (e) {
+        if (e.name === "AbortError") throw e;
       }
+
+      const res2 = await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNum}?fields=text_uthmani,page_number,juz_number&per_page=300`, { signal });
+      if (res2.ok) {
+        const json2 = await res2.json();
+        if (json2 && Array.isArray(json2.verses)) {
+          return json2.verses.map((v, idx) => ({
+            numberInSurah: idx + 1,
+            text: v.text_uthmani || "",
+            page: v.page_number || 1,
+            juz: v.juz_number || 1
+          }));
+        }
+      }
+      throw new Error("تعذر تحميل صفحات المصحف");
     }
 
-    function toggleAutoSync() {
-      mushafAutoSync = !mushafAutoSync;
-      const btn = document.getElementById("btnAutoSync");
-      btn.textContent = mushafAutoSync ? "مزامنة: مفعّلة" : "مزامنة: يدوية";
-      btn.className = mushafAutoSync
-        ? "px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors bg-emerald-700 text-white border-emerald-600"
-        : "px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10 transition-colors";
-    }
-
-    function toggleMushafViewMode() {
-      mushafViewAll = !mushafViewAll;
-      document.getElementById("btnMushafMode").textContent = mushafViewAll ? "صفحة بصفحة" : "كل الآيات";
-      renderCurrentMushafPage();
-    }
-
-    function changeMushafFontSize(delta) {
-      mushafFontSize = Math.max(18, Math.min(44, mushafFontSize + delta));
-      document.getElementById("mushafContent").style.fontSize = `${mushafFontSize}px`;
-    }
-
-    function changeMushafPage(delta) {
-      const next = currentMushafPageIdx + delta;
-      if (next < 0 || next >= mushafPages.length) return;
-      currentMushafPageIdx = next;
-      renderCurrentMushafPage();
-    }
-
-    async function loadMushafSurah(surahNumber) {
-      const surah = ALL_SURAHS.find((s) => s.number === surahNumber);
+    async function openMushafForSurah(surahNumber) {
+      const sec = document.getElementById("mushafSection");
+      const content = document.getElementById("mushafContent");
+      const titleEl = document.getElementById("mushafSurahTitle");
+      const surah = SURAHS_DATA.find((s) => s.number === surahNumber);
       if (!surah) return;
 
-      document.getElementById("mushafSurahTitle").textContent = `سورة ${surah.name}`;
-      document.getElementById("mushafBasmalah").classList.toggle("hidden", surahNumber === 1 || surahNumber === 9);
+      sec.classList.remove("hidden");
+      titleEl.textContent = `سورة ${surah.name}`;
+      sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-      const contentEl = document.getElementById("mushafContent");
-      contentEl.style.fontSize = `${mushafFontSize}px`;
-
-      if (mushafCache[surahNumber]) {
-        mushafPages = mushafCache[surahNumber];
-        currentMushafPageIdx = 0;
+      if (mushafLoadedSurah === surahNumber && mushafPages.length > 0) {
         renderCurrentMushafPage();
         return;
       }
@@ -1614,169 +2346,189 @@
       }
       mushafFetchController = new AbortController();
 
-      contentEl.innerHTML = `<div class="text-center py-8 text-base font-sans opacity-75">جاري تحميل صفحات سورة ${surah.name} بالرسم العثماني...</div>`;
-
-      async function fetchWithTimeout(url, signal, timeoutMs = 7000) {
-        const timer = setTimeout(() => {
-          if (mushafFetchController) mushafFetchController.abort();
-        }, timeoutMs);
-        try {
-          const response = await fetch(url, { signal });
-          clearTimeout(timer);
-          return response;
-        } catch (e) {
-          clearTimeout(timer);
-          throw e;
-        }
-      }
+      content.innerHTML = `<div class="text-center py-8 text-base font-sans opacity-75">جاري تحميل صفحات المصحف الشريف لسورة ${surah.name}...</div>`;
 
       try {
-        const pagesMap = new Map();
-        let loaded = false;
-
-        // المحاولة 1: خادم AlQuran Cloud
-        try {
-          const res = await fetchWithTimeout(
-            `https://api.alquran.cloud/v1/surah/${surahNumber}/quran-uthmani`,
-            mushafFetchController.signal,
-            7000
-          );
-          const json = await res.json();
-          if (json.code === 200 && json.data && Array.isArray(json.data.ayahs)) {
-            json.data.ayahs.forEach((ayah) => {
-              let text = ayah.text || "";
-              if (surahNumber !== 1 && ayah.numberInSurah === 1) {
-                text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, "").trim();
-              }
-              const pageNum = ayah.page || 1;
-              if (!pagesMap.has(pageNum)) {
-                pagesMap.set(pageNum, { page: pageNum, juz: ayah.juz || 1, ayahs: [] });
-              }
-              pagesMap.get(pageNum).ayahs.push({ numberInSurah: ayah.numberInSurah, text });
-            });
-            loaded = true;
-          }
-        } catch (primaryErr) {
-          if (primaryErr.name === "AbortError") {
-            mushafFetchController = new AbortController();
+        let ayahs = mushafCache.get(surahNumber);
+        if (!ayahs) {
+          ayahs = await OfflineDB.getSurahText(surahNumber);
+          if (ayahs) {
+            mushafCache.set(surahNumber, ayahs);
           }
         }
-
-        // المحاولة 2: خادم Quran.com العالمي البديل
-        if (!loaded) {
-          const res2 = await fetch(
-            `https://api.quran.com/api/v4/verses/by_chapter/${surahNumber}?fields=text_uthmani,page_number,juz_number&per_page=300`,
-            { signal: mushafFetchController.signal }
-          );
-          const json2 = await res2.json();
-          if (json2 && Array.isArray(json2.verses) && json2.verses.length > 0) {
-            json2.verses.forEach((v, idx) => {
-              const pageNum = v.page_number || 1;
-              if (!pagesMap.has(pageNum)) {
-                pagesMap.set(pageNum, { page: pageNum, juz: v.juz_number || 1, ayahs: [] });
-              }
-              pagesMap.get(pageNum).ayahs.push({
-                numberInSurah: idx + 1,
-                text: v.text_uthmani || ""
-              });
-            });
-            loaded = true;
-          }
+        if (!ayahs) {
+          ayahs = await fetchSurahAyahsWithFallback(surahNumber, mushafFetchController.signal);
+          mushafCache.set(surahNumber, ayahs);
+          OfflineDB.saveSurahText(surahNumber, ayahs).then(refreshOfflineStats);
         }
 
-        if (!loaded) throw new Error("All Mushaf APIs failed");
+        const pageMap = new Map();
+        ayahs.forEach((a) => {
+          if (!pageMap.has(a.page)) {
+            pageMap.set(a.page, { page: a.page, juz: a.juz, ayahs: [] });
+          }
+          pageMap.get(a.page).ayahs.push(a);
+        });
 
-        mushafPages = Array.from(pagesMap.values());
-        mushafCache[surahNumber] = mushafPages;
-        currentMushafPageIdx = 0;
+        mushafPages = Array.from(pageMap.values());
+        mushafLoadedSurah = surahNumber;
+        mushafCurrentPageIdx = 0;
         renderCurrentMushafPage();
       } catch (err) {
         if (err.name === "AbortError") return;
-        contentEl.innerHTML = `<div class="text-center py-8 text-sm font-sans text-rose-600">تعذر تحميل نص المصحف حالياً، تأكد من الاتصال بالإنترنت.</div>`;
+        content.innerHTML = `
+          <div class="text-center py-8 font-sans text-sm space-y-3">
+            <div class="text-rose-600 font-bold">تعذر تحميل نص السورة، تحقق من الاتصال أو حمّل المصحف كاملاً للعمل بدون نت.</div>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" onclick="openMushafForSurah(${surahNumber})" class="px-4 py-2 rounded-xl bg-amber-500 text-[#04100e] font-bold text-xs">
+                إعادة المحاولة
+              </button>
+              <button type="button" onclick="openOfflineModal()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-bold text-xs">
+                إعدادات بدون نت
+              </button>
+            </div>
+          </div>
+        `;
       }
+    }
+
+    function cleanAyahText(surahNum, ayah) {
+      let txt = ayah.text || "";
+      if (surahNum !== 1 && surahNum !== 9 && ayah.numberInSurah === 1) {
+        txt = txt.replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u, "").trim();
+      }
+      return txt;
     }
 
     function renderCurrentMushafPage() {
-      const contentEl = document.getElementById("mushafContent");
-      const infoEl = document.getElementById("mushafPageInfo");
-      const counterEl = document.getElementById("mushafPageCounter");
-      const paginationEl = document.getElementById("mushafPagination");
+      const content = document.getElementById("mushafContent");
+      const pageInfo = document.getElementById("mushafPageInfo");
+      const counter = document.getElementById("mushafPageCounter");
+      const basmalah = document.getElementById("mushafBasmalah");
+      const pagination = document.getElementById("mushafPagination");
+      const btnPrev = document.getElementById("btnPrevPage");
+      const btnNext = document.getElementById("btnNextPage");
 
       if (!mushafPages.length) return;
+      const surahNum = mushafLoadedSurah;
+
+      if (surahNum !== 1 && surahNum !== 9 && (mushafViewAll || mushafCurrentPageIdx === 0)) {
+        basmalah.classList.remove("hidden");
+      } else {
+        basmalah.classList.add("hidden");
+      }
+
+      content.style.fontSize = `${mushafFontSize}px`;
 
       if (mushafViewAll) {
-        paginationEl.classList.add("hidden");
-        const firstP = mushafPages[0].page;
-        const lastP = mushafPages[mushafPages.length - 1].page;
-        infoEl.textContent = firstP === lastP ? `صفحة ${firstP}` : `صفحات ${firstP} - ${lastP}`;
-        contentEl.innerHTML = mushafPages.map((p) => {
-          const ayahsHtml = p.ayahs.map((a) => `${a.text}<span class="ayah-badge">${a.numberInSurah}</span>`).join(" ");
-          return `<div class="mb-5 pb-4 border-b border-current/15">${ayahsHtml}<div class="text-center text-xs font-sans opacity-60 mt-2">— صفحة ${p.page} —</div></div>`;
-        }).join("");
+        const allAyahs = mushafPages.flatMap((p) => p.ayahs);
+        const firstP = mushafPages[0];
+        const lastP = mushafPages[mushafPages.length - 1];
+        pageInfo.textContent = firstP.page === lastP.page
+          ? `صفحة ${firstP.page} • الجزء ${firstP.juz}`
+          : `الصفحات ${firstP.page}–${lastP.page} • الجزء ${firstP.juz}`;
+        content.innerHTML = allAyahs.map((a) =>
+          `${escapeHtml(cleanAyahText(surahNum, a))}<span class="ayah-badge">${a.numberInSurah}</span>`
+        ).join(" ");
+        pagination.classList.add("hidden");
       } else {
-        paginationEl.classList.remove("hidden");
-        const pageObj = mushafPages[currentMushafPageIdx] || mushafPages[0];
-        infoEl.textContent = `صفحة ${pageObj.page} • الجزء ${pageObj.juz}`;
-        counterEl.textContent = `${currentMushafPageIdx + 1} / ${mushafPages.length}`;
-        document.getElementById("btnPrevPage").disabled = currentMushafPageIdx <= 0;
-        document.getElementById("btnNextPage").disabled = currentMushafPageIdx >= mushafPages.length - 1;
-        contentEl.innerHTML = pageObj.ayahs.map((a) => `${a.text}<span class="ayah-badge">${a.numberInSurah}</span>`).join(" ");
+        const p = mushafPages[mushafCurrentPageIdx] || mushafPages[0];
+        pageInfo.textContent = `صفحة ${p.page} • الجزء ${p.juz}`;
+        content.innerHTML = p.ayahs.map((a) =>
+          `${escapeHtml(cleanAyahText(surahNum, a))}<span class="ayah-badge">${a.numberInSurah}</span>`
+        ).join(" ");
+        pagination.classList.remove("hidden");
+        counter.textContent = `الصفحة ${mushafCurrentPageIdx + 1} من ${mushafPages.length}`;
+        btnPrev.disabled = mushafCurrentPageIdx <= 0;
+        btnNext.disabled = mushafCurrentPageIdx >= mushafPages.length - 1;
+      }
+    }
+
+    function changeMushafPage(delta) {
+      const nextIdx = mushafCurrentPageIdx + delta;
+      if (nextIdx < 0 || nextIdx >= mushafPages.length) return;
+      mushafCurrentPageIdx = nextIdx;
+      renderCurrentMushafPage();
+    }
+
+    function toggleAutoSync() {
+      mushafAutoSync = !mushafAutoSync;
+      const btn = document.getElementById("btnAutoSync");
+      if (btn) {
+        btn.textContent = mushafAutoSync ? "مزامنة: مفعّلة" : "مزامنة: يدوي";
+        btn.className = mushafAutoSync
+          ? "px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors bg-emerald-700 text-white border-emerald-600"
+          : "px-2.5 py-1.5 rounded-lg text-xs font-bold border border-current/20 hover:bg-black/10 transition-colors";
+      }
+    }
+
+    function toggleMushafViewMode() {
+      mushafViewAll = !mushafViewAll;
+      const btn = document.getElementById("btnMushafMode");
+      if (btn) btn.textContent = mushafViewAll ? "صفحة بصفحة" : "كل الآيات";
+      renderCurrentMushafPage();
+    }
+
+    function changeMushafFontSize(delta) {
+      mushafFontSize = Math.min(46, Math.max(18, mushafFontSize + delta));
+      renderCurrentMushafPage();
+    }
+
+    function toggleMushafTheme() {
+      mushafDarkTheme = !mushafDarkTheme;
+      const sec = document.getElementById("mushafSection");
+      const btn = document.getElementById("btnMushafTheme");
+      if (mushafDarkTheme) {
+        sec.classList.remove("mushaf-paper");
+        sec.classList.add("mushaf-dark");
+        if (btn) btn.textContent = "ورقي";
+      } else {
+        sec.classList.remove("mushaf-dark");
+        sec.classList.add("mushaf-paper");
+        if (btn) btn.textContent = "ليلي";
       }
     }
 
     // =========================================================================
-    // 10. لوحة الإدارة (تسجيل الدخول، إضافة القراء والسور، الصورة، تنزيل Netlify)
+    // 10. لوحة الإدارة (تسجيل الدخول، القراء، السور، GitHub، تنزيل index.html)
     // =========================================================================
-    let pendingAdminTab = "reciter";
-
-    function openAdminModal(targetTab = "reciter") {
-      pendingAdminTab = targetTab;
+    function openAdminModal(tabName = "reciter") {
+      pendingAdminTab = tabName || "reciter";
       const modal = document.getElementById("adminModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      document.getElementById("adminPinError").classList.add("hidden");
 
       if (isAdminUnlocked) {
         showAdminDashboard();
       } else {
         document.getElementById("adminLoginView").classList.remove("hidden");
         document.getElementById("adminDashboardView").classList.add("hidden");
-        const input = document.getElementById("adminPinInput");
-        input.value = "";
-        setTimeout(() => input.focus(), 60);
+        document.getElementById("adminPinError").classList.add("hidden");
+        const pinInput = document.getElementById("adminPinInput");
+        pinInput.value = "";
+        setTimeout(() => pinInput.focus(), 60);
       }
     }
 
     function closeAdminModal() {
       const modal = document.getElementById("adminModal");
-      if (!modal) return;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
 
-    function logoutAdmin() {
-      isAdminUnlocked = false;
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("adminLoginView").classList.remove("hidden");
-      document.getElementById("adminDashboardView").classList.add("hidden");
-      closeAdminModal();
-      showToast("تم قفل لوحة الإدارة");
-    }
-
     async function handleAdminLogin(event) {
       event.preventDefault();
-      const entered = document.getElementById("adminPinInput").value.trim();
-      const errorEl = document.getElementById("adminPinError");
-      if (!adminPinHash) await initAdminPinHash();
-
+      const entered = document.getElementById("adminPinInput").value;
+      const errEl = document.getElementById("adminPinError");
       const enteredHash = await hashPin(entered);
-      if (enteredHash === adminPinHash) {
+
+      if (enteredHash === adminPinHash && adminPinHash !== "") {
         isAdminUnlocked = true;
-        errorEl.classList.add("hidden");
+        errEl.classList.add("hidden");
         document.getElementById("adminPinInput").value = "";
         showAdminDashboard();
       } else {
-        errorEl.classList.remove("hidden");
+        errEl.classList.remove("hidden");
       }
     }
 
@@ -1785,7 +2537,26 @@
       document.getElementById("adminDashboardView").classList.remove("hidden");
       populateAdminSelects();
       renderCustomRecitersList();
+      loadGithubSettingsForm();
+      updateBuildVersionLabel();
       switchAdminTab(pendingAdminTab);
+    }
+
+    function updateBuildVersionLabel() {
+      const el = document.getElementById("buildVersionLabel");
+      if (!el) return;
+      if (EMBEDDED_BUILD_VERSION > 0) {
+        const d = new Date(EMBEDDED_BUILD_VERSION);
+        el.textContent = `إصدار الملف المنشور: ${d.toLocaleString("ar-EG")}`;
+      } else {
+        el.textContent = "إصدار الملف: النسخة الأساسية";
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      closeAdminModal();
+      showToast("تم قفل لوحة الإدارة بنجاح");
     }
 
     function switchAdminTab(tab) {
@@ -1804,48 +2575,62 @@
 
     function populateAdminSelects() {
       const recSel = document.getElementById("surahReciterSelect");
-      recSel.innerHTML = getAllReciters().map((r) => `<option value="${r.id}">${r.name}</option>`).join("");
       const surSel = document.getElementById("surahNumberSelect");
-      surSel.innerHTML = ALL_SURAHS.map((s) => `<option value="${s.number}">${s.number}. سورة ${s.name}</option>`).join("");
+      if (recSel) {
+        recSel.innerHTML = getAllReciters().map((r) =>
+          `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`
+        ).join("");
+      }
+      if (surSel && surSel.options.length === 0) {
+        surSel.innerHTML = SURAHS_DATA.map((s) =>
+          `<option value="${s.number}">${s.number}. سورة ${s.name}</option>`
+        ).join("");
+      }
     }
 
     function renderCustomRecitersList() {
       const listEl = document.getElementById("customRecitersList");
-      if (!extraReciters.length) {
-        listEl.innerHTML = "";
+      if (!listEl) return;
+      if (extraReciters.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-emerald-400/70 text-center py-2">لم تتم إضافة قراء مخصصين بعد.</div>`;
         return;
       }
-      listEl.innerHTML = `<div class="text-xs font-bold text-emerald-400 mt-2">القراء المضافون:</div>` + extraReciters.map((r) => `
-        <div class="flex items-center justify-between bg-[#04100e] border border-emerald-900/70 rounded-xl px-3 py-2">
+      listEl.innerHTML = extraReciters.map((r) => `
+        <div class="flex items-center justify-between gap-2 bg-[#04100e] px-3.5 py-2.5 rounded-xl border border-emerald-900/70">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${r.name}</div>
-            <div class="text-[11px] text-emerald-400/75 truncate">${r.bio || ""}</div>
+            <div class="text-xs font-bold text-white truncate">${escapeHtml(r.name)}</div>
+            <div class="text-[11px] text-emerald-400/75 truncate">${escapeHtml(r.bio || "قارئ مضاف")}</div>
           </div>
-          <button type="button" onclick="deleteCustomReciter('${r.id}')" class="text-xs text-rose-400 hover:text-rose-300 font-bold px-2 py-1">حذف</button>
+          <button type="button" onclick="deleteCustomReciter('${escapeHtml(r.id)}')" class="text-xs text-rose-400 hover:text-rose-300 font-bold px-2 py-1 rounded-lg bg-rose-500/10">
+            حذف
+          </button>
         </div>
       `).join("");
+    }
+
+    async function persistLibrary() {
+      safeSetLocal(STORAGE_KEYS.reciters, JSON.stringify(extraReciters));
+      safeSetLocal(STORAGE_KEYS.customSurahs, JSON.stringify(customSurahs));
+      if (window.cloudStore && window.cloudStore.isReady) {
+        try { await window.cloudStore.saveLibrary(extraReciters, customSurahs); } catch {}
+      }
     }
 
     async function handleAddReciter(event) {
       event.preventDefault();
       const name = document.getElementById("newReciterName").value.trim();
-      const bio = document.getElementById("newReciterBio").value.trim() || "تلاوة مرتلة";
+      const bio = document.getElementById("newReciterBio").value.trim() || "حفص عن عاصم - مرتل";
       const server = document.getElementById("newReciterServer").value.trim();
       if (!name) return;
 
-      const newReciter = {
+      const newRec = {
         id: "custom_" + Date.now(),
         name,
         bio,
-        server,
-        fallback: ""
+        servers: server ? [server] : []
       };
-      extraReciters.push(newReciter);
-      safeSetLocal(STORAGE_KEYS.reciters, JSON.stringify(extraReciters));
-
-      if (window.cloudStore && window.cloudStore.isReady) {
-        await window.cloudStore.saveLibrary(extraReciters, customSurahs);
-      }
+      extraReciters.push(newRec);
+      await persistLibrary();
 
       document.getElementById("newReciterName").value = "";
       document.getElementById("newReciterBio").value = "";
@@ -1854,180 +2639,151 @@
       renderReciters();
       populateAdminSelects();
       renderCustomRecitersList();
-      showToast(`تمت إضافة القارئ: ${name}`);
+      showToast(`تمت إضافة القارئ: ${name} — لا تنسَ تنزيل index.html ورفعه إلى GitHub`);
     }
 
     async function deleteCustomReciter(id) {
       extraReciters = extraReciters.filter((r) => r.id !== id);
-      if (activeReciterId === id) activeReciterId = DEFAULT_RECITERS[0].id;
-      safeSetLocal(STORAGE_KEYS.reciters, JSON.stringify(extraReciters));
-      if (window.cloudStore && window.cloudStore.isReady) {
-        await window.cloudStore.saveLibrary(extraReciters, customSurahs);
-      }
+      if (selectedReciterId === id) selectedReciterId = "alafasy";
+      await persistLibrary();
       renderReciters();
       populateAdminSelects();
       renderCustomRecitersList();
-      showToast("تم حذف القارئ");
+      showToast("تم حذف القارئ بنجاح");
     }
 
     async function handleAddSurahAudio(event) {
       event.preventDefault();
-      const reciterId = document.getElementById("surahReciterSelect").value;
+      const recId = document.getElementById("surahReciterSelect").value;
       const surahNum = Number(document.getElementById("surahNumberSelect").value);
       const urlInput = document.getElementById("newSurahAudioUrl").value.trim();
-      const fileInput = document.getElementById("newSurahAudioFile").files[0];
+      const fileInput = document.getElementById("newSurahAudioFile");
+      const file = fileInput.files && fileInput.files[0];
 
       let finalUrl = urlInput;
-      if (!finalUrl && fileInput) {
-        finalUrl = URL.createObjectURL(fileInput);
+      if (!finalUrl && file) {
+        finalUrl = URL.createObjectURL(file);
+        showToast("تنبيه: الملف المحلي يعمل على جهازك فقط. ليظهر للجميع استخدم رابط MP3 مباشر");
       }
       if (!finalUrl) {
         showToast("يرجى إدخال رابط MP3 أو اختيار ملف صوتي", "error");
         return;
       }
 
-      if (!customSurahs[reciterId]) customSurahs[reciterId] = {};
-      customSurahs[reciterId][surahNum] = { url: finalUrl };
-      safeSetLocal(STORAGE_KEYS.customSurahs, JSON.stringify(customSurahs));
-
-      if (window.cloudStore && window.cloudStore.isReady && !fileInput) {
-        await window.cloudStore.saveLibrary(extraReciters, customSurahs);
-      }
+      customSurahs[`${recId}_${surahNum}`] = finalUrl;
+      await persistLibrary();
 
       document.getElementById("newSurahAudioUrl").value = "";
-      document.getElementById("newSurahAudioFile").value = "";
-      showToast("تم حفظ صوت السورة بنجاح");
-    }
-
-    // ضغط وحفظ صورة المنصة من الإدارة فقط
-    function handleAdminPhotoUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = async () => {
-          const maxDim = 240;
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxDim) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else if (h >= w && h > maxDim) {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
-
-          applyBrandPhoto(compressedDataUrl);
-          safeSetLocal(STORAGE_KEYS.photo, compressedDataUrl);
-
-          let savedCloud = false;
-          if (window.cloudStore) {
-            savedCloud = await window.cloudStore.saveBrandPhoto(compressedDataUrl);
-          }
-
-          if (savedCloud) {
-            showToast("تم حفظ الصورة سحابياً لتظهر للجميع!");
-          } else {
-            showToast("تم تحديث الصورة! اضغط (تنزيل نسخة محدثة) لرفعها على Netlify");
-          }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      event.target.value = "";
-    }
-
-    async function resetBrandPhoto() {
-      applyBrandPhoto(DEFAULT_BRAND_PHOTO);
-      safeSetLocal(STORAGE_KEYS.photo, "");
-      if (window.cloudStore && window.cloudStore.isReady) {
-        await window.cloudStore.saveBrandPhoto("");
+      fileInput.value = "";
+      if (urlInput) {
+        showToast("تم حفظ رابط السورة! لا تنسَ تنزيل index.html ورفعه إلى GitHub");
       }
-      showToast("تمت استعادة الصورة الافتراضية");
     }
 
     async function handleChangePin(event) {
       event.preventDefault();
       const newPin = document.getElementById("newAdminPinInput").value.trim();
       if (newPin.length < 4) {
-        showToast("يجب أن يكون الرقم السري 4 أرقام على الأقل", "error");
+        showToast("الرقم السري يجب أن يكون 4 أرقام على الأقل", "error");
         return;
       }
-      const newHash = await hashPin(newPin);
-      adminPinHash = newHash;
-      safeSetLocal(STORAGE_KEYS.pinHash, newHash);
+      adminPinHash = await hashPin(newPin);
+      safeSetLocal(STORAGE_KEYS.pinHash, adminPinHash);
       if (window.cloudStore && window.cloudStore.isReady) {
-        await window.cloudStore.savePinHash(newHash);
+        try { await window.cloudStore.savePinHash(adminPinHash); } catch {}
       }
       document.getElementById("newAdminPinInput").value = "";
       showToast("تم تحديث الرقم السري للإدارة بنجاح");
     }
 
-    // تنزيل نسخة محدثة ونظيفة لرفعها على Netlify (مع قفل وإغلاق لوحة الإدارة تماماً)
+    // تجهيز نسخة HTML نظيفة ومقفلة تماماً مع تضمين JSON آمن 100%
+    function buildCleanPublishedHtml() {
+      const buildTs = Date.now();
+      const clone = document.documentElement.cloneNode(true);
+
+      const modal = clone.querySelector("#adminModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      const loginView = clone.querySelector("#adminLoginView");
+      if (loginView) loginView.classList.remove("hidden");
+      const dashView = clone.querySelector("#adminDashboardView");
+      if (dashView) dashView.classList.add("hidden");
+
+      const pwaModal = clone.querySelector("#pwaHelpModal");
+      if (pwaModal) {
+        pwaModal.classList.add("hidden");
+        pwaModal.classList.remove("flex");
+      }
+
+      ["#adminPinInput", "#newAdminPinInput", "#ghTokenInput", "#ghRepoInput"].forEach((sel) => {
+        const el = clone.querySelector(sel);
+        if (el) {
+          el.value = "";
+          el.setAttribute("value", "");
+        }
+      });
+      const ghStatus = clone.querySelector("#ghPublishStatus");
+      if (ghStatus) {
+        ghStatus.classList.add("hidden");
+        ghStatus.textContent = "";
+      }
+      const offModal = clone.querySelector("#offlineModal");
+      if (offModal) {
+        offModal.classList.add("hidden");
+        offModal.classList.remove("flex");
+      }
+
+      const mushafSec = clone.querySelector("#mushafSection");
+      if (mushafSec) mushafSec.classList.add("hidden");
+      const quranView = clone.querySelector("#quranMainView");
+      if (quranView) quranView.classList.remove("hidden");
+      const adhkarView = clone.querySelector("#adhkarMainView");
+      if (adhkarView) adhkarView.classList.add("hidden");
+      const toastEl = clone.querySelector("#toast");
+      if (toastEl) {
+        toastEl.classList.add("hidden");
+        toastEl.classList.remove("flex");
+      }
+
+      const brandImg = clone.querySelector("#brandPhotoImg");
+      if (brandImg) {
+        brandImg.removeAttribute("data-fallback-applied");
+        brandImg.setAttribute("src", currentBrandPhotoUrl);
+      }
+      const adminImg = clone.querySelector("#adminBrandPreview");
+      if (adminImg) {
+        adminImg.removeAttribute("data-fallback-applied");
+        adminImg.setAttribute("src", currentBrandPhotoUrl);
+      }
+
+      const cleanCustomSurahs = {};
+      Object.entries(customSurahs || {}).forEach(([k, v]) => {
+        if (typeof v === "string" && !v.startsWith("blob:")) {
+          cleanCustomSurahs[k] = v;
+        }
+      });
+
+      const configEl = clone.querySelector("#embeddedAppConfig");
+      if (configEl) {
+        const payload = {
+          buildVersion: buildTs,
+          brandPhoto: currentBrandPhotoUrl,
+          pinHash: adminPinHash,
+          extraReciters: extraReciters,
+          customSurahs: cleanCustomSurahs
+        };
+        configEl.textContent = JSON.stringify(payload).replace(/</g, "\\u003c");
+      }
+
+      safeSetLocal(STORAGE_KEYS.buildVersion, String(buildTs));
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
     function downloadUpdatedSite() {
       try {
-        const clone = document.documentElement.cloneNode(true);
-
-        // إغلاق وقفل لوحة الإدارة تماماً في النسخة المنزّلة
-        const modal = clone.querySelector("#adminModal");
-        if (modal) {
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
-        }
-        const loginView = clone.querySelector("#adminLoginView");
-        if (loginView) loginView.classList.remove("hidden");
-        const dashView = clone.querySelector("#adminDashboardView");
-        if (dashView) dashView.classList.add("hidden");
-        const pinInput = clone.querySelector("#adminPinInput");
-        if (pinInput) pinInput.setAttribute("value", "");
-
-        // إغلاق المصحف والإشعارات في النسخة المنزّلة
-        const mushafSec = clone.querySelector("#mushafSection");
-        if (mushafSec) mushafSec.classList.add("hidden");
-        const toastEl = clone.querySelector("#toast");
-        if (toastEl) {
-          toastEl.classList.add("hidden");
-          toastEl.classList.remove("flex");
-        }
-
-        // تثبيت الصورة الحالية في الوسوم
-        const brandImg = clone.querySelector("#brandPhotoImg");
-        if (brandImg) brandImg.setAttribute("src", currentBrandPhotoUrl);
-        const adminImg = clone.querySelector("#adminBrandPreview");
-        if (adminImg) adminImg.setAttribute("src", currentBrandPhotoUrl);
-
-        // تضمين الصورة والقراء والسور وبصمة الرقم السري في الكود المصدري للنسخة المنزّلة
-        const mainScript = clone.querySelector("#mainAppScript");
-        if (mainScript) {
-          let code = mainScript.textContent;
-          code = code.replace(
-            /const EMBEDDED_BRAND_PHOTO = .*?;/,
-            `const EMBEDDED_BRAND_PHOTO = ${JSON.stringify(currentBrandPhotoUrl)};`
-          );
-          code = code.replace(
-            /const EMBEDDED_PIN_HASH = .*?;/,
-            `const EMBEDDED_PIN_HASH = ${JSON.stringify(adminPinHash)};`
-          );
-          code = code.replace(
-            /const EMBEDDED_EXTRA_RECITERS = .*?;/,
-            `const EMBEDDED_EXTRA_RECITERS = ${JSON.stringify(extraReciters)};`
-          );
-          code = code.replace(
-            /const EMBEDDED_CUSTOM_SURAHS = .*?;/,
-            `const EMBEDDED_CUSTOM_SURAHS = ${JSON.stringify(customSurahs)};`
-          );
-          mainScript.textContent = code;
-        }
-
-        const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const htmlContent = buildCleanPublishedHtml();
         const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -2037,37 +2793,157 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("تم تنزيل index.html نظيفاً ومقفلاً وجاهزاً للرفع على Netlify");
-      } catch (err) {
+        showToast("تم تنزيل index.html! ارفعه إلى GitHub وتأكد أن اسمه index.html بالضبط");
+      } catch {
         showToast("حدث خطأ أثناء تجهيز الملف", "error");
       }
     }
 
-    // =========================================================================
-    // 11. المزامنة السحابية والتهيئة الفورية عند فتح الصفحة
-    // =========================================================================
-    function updateCloudStatusBadge(isConnected) {
-      const badge = document.getElementById("cloudStatusBadge");
-      if (!badge) return;
-      if (isConnected) {
-        badge.textContent = "متصل بالسحابة (حفظ دائم للجميع)";
-        badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold";
-      } else {
-        badge.textContent = "وضع محلي (استخدم تنزيل النسخة للنشر)";
-        badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold";
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function loadGithubSettingsForm() {
+      try {
+        const saved = JSON.parse(safeGetLocal(STORAGE_KEYS.ghConfig) || "{}");
+        if (saved.repo) document.getElementById("ghRepoInput").value = saved.repo;
+        if (saved.branch) document.getElementById("ghBranchInput").value = saved.branch;
+        if (saved.path) document.getElementById("ghPathInput").value = saved.path;
+        if (saved.token) document.getElementById("ghTokenInput").value = saved.token;
+      } catch {}
+    }
+
+    async function publishToGitHub() {
+      const repo = (document.getElementById("ghRepoInput").value || "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
+      const branch = (document.getElementById("ghBranchInput").value || "main").trim();
+      const path = (document.getElementById("ghPathInput").value || "index.html").trim().replace(/^\/+/, "");
+      const token = (document.getElementById("ghTokenInput").value || "").trim();
+      const statusEl = document.getElementById("ghPublishStatus");
+      const btn = document.getElementById("btnPublishGithub");
+
+      if (!repo || !repo.includes("/") || !token) {
+        showToast("يرجى إدخال اسم المستودع (omarelshafei11/1quran) ورمز GitHub Token", "error");
+        return;
+      }
+
+      safeSetLocal(STORAGE_KEYS.ghConfig, JSON.stringify({ repo, branch, path, token }));
+
+      btn.disabled = true;
+      btn.textContent = "جاري النشر إلى GitHub...";
+      statusEl.className = "text-xs text-center font-bold py-1.5 px-3 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30";
+      statusEl.textContent = "جاري رفع التحديثات والصورة إلى GitHub...";
+
+      try {
+        const apiBase = `https://api.github.com/repos/${repo}/contents/${path}`;
+        const headers = {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+
+        let sha = undefined;
+        const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const fileData = await getRes.json();
+          sha = fileData.sha;
+        } else if (getRes.status !== 404) {
+          const errData = await getRes.json().catch(() => ({}));
+          throw new Error(errData.message || `خطأ في الاتصال بالمستودع (${getRes.status})`);
+        }
+
+        const htmlContent = buildCleanPublishedHtml();
+        const putRes = await fetch(apiBase, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({
+            message: "تحديث منصة عمر الشافعي للقرآن الكريم (الصورة والقراء والسور والأذكار)",
+            content: utf8ToBase64(htmlContent),
+            branch,
+            ...(sha ? { sha } : {})
+          })
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `تعذر النشر (${putRes.status})`);
+        }
+
+        statusEl.className = "text-xs text-center font-bold py-1.5 px-3 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        statusEl.textContent = "✓ تم النشر بنجاح! سيظهر التحديث في رابط GitHub وكل الجوالات خلال دقيقة.";
+        showToast("تم نشر التعديلات والصورة على GitHub بنجاح!");
+      } catch (err) {
+        statusEl.className = "text-xs text-center font-bold py-1.5 px-3 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/30";
+        statusEl.textContent = `تعذر النشر: ${err.message}`;
+        showToast("تعذر النشر إلى GitHub، تحقق من اسم المستودع و Token", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "حفظ ونشر التعديلات على GitHub الآن";
       }
     }
 
-    window.startCloudSync = async function () {
-      if (!window.cloudStore) {
-        updateCloudStatusBadge(false);
+    // =========================================================================
+    // 11. تحميل الحالة الأولية وتشغيل التطبيق
+    // =========================================================================
+    function enforceLockedStartup() {
+      isAdminUnlocked = false;
+      const modal = document.getElementById("adminModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      const loginView = document.getElementById("adminLoginView");
+      if (loginView) loginView.classList.remove("hidden");
+      const dashView = document.getElementById("adminDashboardView");
+      if (dashView) dashView.classList.add("hidden");
+    }
+
+    function loadLocalState() {
+      const savedBuild = Number(safeGetLocal(STORAGE_KEYS.buildVersion) || 0);
+      const isNewerEmbedded = EMBEDDED_BUILD_VERSION > savedBuild;
+
+      if (isNewerEmbedded) {
+        extraReciters = Array.isArray(EMBEDDED_EXTRA_RECITERS) ? [...EMBEDDED_EXTRA_RECITERS] : [];
+        customSurahs = (EMBEDDED_CUSTOM_SURAHS && typeof EMBEDDED_CUSTOM_SURAHS === "object") ? { ...EMBEDDED_CUSTOM_SURAHS } : {};
+        applyBrandPhoto(EMBEDDED_BRAND_PHOTO || DEFAULT_BRAND_PHOTO);
+
+        safeSetLocal(STORAGE_KEYS.buildVersion, String(EMBEDDED_BUILD_VERSION));
+        safeSetLocal(STORAGE_KEYS.photo, EMBEDDED_BRAND_PHOTO || "");
+        safeSetLocal(STORAGE_KEYS.reciters, JSON.stringify(extraReciters));
+        safeSetLocal(STORAGE_KEYS.customSurahs, JSON.stringify(customSurahs));
         return;
       }
-      const connected = await window.cloudStore.init({
-        onBrandPhoto: (photoUrl) => {
-          if (photoUrl) {
-            applyBrandPhoto(photoUrl);
-            safeSetLocal(STORAGE_KEYS.photo, photoUrl);
+
+      const savedPhoto = safeGetLocal(STORAGE_KEYS.photo);
+      applyBrandPhoto(savedPhoto || EMBEDDED_BRAND_PHOTO || DEFAULT_BRAND_PHOTO);
+
+      try {
+        const savedRec = JSON.parse(safeGetLocal(STORAGE_KEYS.reciters) || "null");
+        extraReciters = Array.isArray(savedRec) ? savedRec : [...EMBEDDED_EXTRA_RECITERS];
+      } catch {
+        extraReciters = [...EMBEDDED_EXTRA_RECITERS];
+      }
+
+      try {
+        const savedSur = JSON.parse(safeGetLocal(STORAGE_KEYS.customSurahs) || "null");
+        customSurahs = (savedSur && typeof savedSur === "object") ? savedSur : { ...EMBEDDED_CUSTOM_SURAHS };
+      } catch {
+        customSurahs = { ...EMBEDDED_CUSTOM_SURAHS };
+      }
+    }
+
+    window.startCloudSync = function () {
+      if (!window.cloudStore) return;
+      window.cloudStore.init({
+        onBrandPhoto: (url) => {
+          if (url) {
+            applyBrandPhoto(url);
+            safeSetLocal(STORAGE_KEYS.photo, url);
           }
         },
         onLibrary: (data) => {
@@ -2077,8 +2953,11 @@
           }
           if (data.customSurahsJson) {
             try {
-              customSurahs = JSON.parse(data.customSurahsJson);
-              safeSetLocal(STORAGE_KEYS.customSurahs, data.customSurahsJson);
+              const parsed = JSON.parse(data.customSurahsJson);
+              if (parsed && typeof parsed === "object") {
+                customSurahs = parsed;
+                safeSetLocal(STORAGE_KEYS.customSurahs, JSON.stringify(customSurahs));
+              }
             } catch {}
           }
           renderReciters();
@@ -2093,53 +2972,859 @@
             safeSetLocal(STORAGE_KEYS.pinHash, hash);
           }
         }
+      }).then((ready) => {
+        const badge = document.getElementById("cloudStatusBadge");
+        if (ready && badge) {
+          badge.textContent = "متصل بالسحابة (تحديث مباشر)";
+          badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold";
+        }
       });
-      updateCloudStatusBadge(connected);
     };
 
-    function loadLocalState() {
-      const savedPhoto = safeGetLocal(STORAGE_KEYS.photo);
-      if (savedPhoto) {
-        applyBrandPhoto(savedPhoto);
+    // =========================================================================
+    // 11.5 دعم التثبيت المباشر كتطبيق (PWA) للأندرويد والآيفون
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function isStandaloneApp() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function initPwaInstall() {
+      const btn = document.getElementById("pwaInstallBtn");
+      if (isStandaloneApp() && btn) {
+        btn.classList.add("hidden");
+      }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (btn && !isStandaloneApp()) {
+          btn.classList.remove("hidden");
+        }
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        if (btn) btn.classList.add("hidden");
+        showToast("تم تثبيت تطبيق «عمر الشافعي للقرآن الكريم» على جوالك بنجاح!");
+      });
+    }
+
+    async function installPwaApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("جاري تثبيت التطبيق على الشاشة الرئيسية...");
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const bodyEl = document.getElementById("pwaHelpBody");
+      const modal = document.getElementById("pwaHelpModal");
+      if (!bodyEl || !modal) return;
+
+      if (isIos) {
+        bodyEl.innerHTML = `
+          <p class="font-bold text-white">لتثبيت التطبيق على الآيفون (Safari):</p>
+          <p>1. اضغط على زر <strong>المشاركة (Share ⬆)</strong> أسفل الشاشة.</p>
+          <p>2. انزل للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</p>
+          <p>3. اضغط <strong>إضافة (Add)</strong> وسيظهر التطبيق بأيقونته على شاشتك فوراً.</p>
+        `;
       } else {
-        applyBrandPhoto(EMBEDDED_BRAND_PHOTO || DEFAULT_BRAND_PHOTO);
+        bodyEl.innerHTML = `
+          <p class="font-bold text-white">لتثبيت التطبيق على جوالك:</p>
+          <p>1. اضغط على قائمة المتصفح <strong>(⋮)</strong> بالأعلى.</p>
+          <p>2. اختر <strong>تثبيت التطبيق (Install app)</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</p>
+          <p class="text-xs text-amber-300/90">ملاحظة: تأكد من رفع ملفَي <code>manifest.json</code> و <code>sw.js</code> بجانب <code>index.html</code> في GitHub ليظهر التثبيت بضغطة زر واحدة.</p>
+        `;
       }
 
-      try {
-        const savedReciters = safeGetLocal(STORAGE_KEYS.reciters);
-        extraReciters = savedReciters ? JSON.parse(savedReciters) : [...EMBEDDED_EXTRA_RECITERS];
-      } catch {
-        extraReciters = [...EMBEDDED_EXTRA_RECITERS];
-      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
 
-      try {
-        const savedSurahs = safeGetLocal(STORAGE_KEYS.customSurahs);
-        customSurahs = savedSurahs ? JSON.parse(savedSurahs) : { ...EMBEDDED_CUSTOM_SURAHS };
-      } catch {
-        customSurahs = { ...EMBEDDED_CUSTOM_SURAHS };
+    function closePwaHelpModal() {
+      const modal = document.getElementById("pwaHelpModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 12. إدارة وضع بدون إنترنت (حفظ المصحف كاملاً وحفظ التلاوات الصوتية)
+    // =========================================================================
+    function updateOnlineStatusUI() {
+      const banner = document.getElementById("offlineStatusBanner");
+      if (!banner) return;
+      if (navigator.onLine === false) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
       }
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      // ضمان بقاء لوحة الإدارة مغلقة ومقفلة دائماً عند فتح الرابط
-      isAdminUnlocked = false;
-      closeAdminModal();
-      document.getElementById("adminLoginView")?.classList.remove("hidden");
-      document.getElementById("adminDashboardView")?.classList.add("hidden");
+    async function refreshOfflineStats() {
+      savedOfflineTextCount = await OfflineDB.countSurahText();
+      const savedAudios = await OfflineDB.listSurahAudio();
+      savedOfflineAudioKeys.clear();
+      savedAudios.forEach((item) => savedOfflineAudioKeys.add(item.key));
 
-      // تحميل الحالة المحلية وعرض القراء والسور فوراً بدون انتظار
+      const textBadge = document.getElementById("offlineTextBadge");
+      if (textBadge) {
+        textBadge.textContent = savedOfflineTextCount >= 114
+          ? "114 / 114 سورة (مكتمل ✓)"
+          : `${savedOfflineTextCount} / 114 سورة`;
+      }
+      const audioBadge = document.getElementById("offlineAudioCountBadge");
+      if (audioBadge) {
+        audioBadge.textContent = `${savedAudios.length} سورة محفوظة`;
+      }
+      const recLabel = document.getElementById("offlineCurrentReciterLabel");
+      if (recLabel) {
+        recLabel.textContent = getCurrentReciter()?.name || "";
+      }
+
+      const listEl = document.getElementById("offlineSavedAudioList");
+      if (listEl) {
+        if (savedAudios.length === 0) {
+          listEl.innerHTML = `<div class="text-xs text-emerald-400/70 text-center py-2">لا توجد تلاوات صوتية محفوظة بعد.</div>`;
+        } else {
+          listEl.innerHTML = savedAudios
+            .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0))
+            .map((item) => `
+              <div class="flex items-center justify-between gap-2 bg-[#071b17] px-3 py-2 rounded-xl border border-emerald-900/70">
+                <button type="button" onclick="playSavedOfflineSurah('${escapeHtml(item.reciterId)}', ${item.surahNumber})" class="text-right min-w-0 flex-1">
+                  <div class="text-xs font-extrabold text-white truncate">سورة ${escapeHtml(item.surahName)}</div>
+                  <div class="text-[11px] text-emerald-300/80 truncate">${escapeHtml(item.reciterName)}</div>
+                </button>
+                <button type="button" onclick="deleteSavedOfflineSurah('${escapeHtml(item.key)}')" class="text-xs text-rose-400 hover:text-rose-300 font-bold px-2.5 py-1 rounded-lg bg-rose-500/10">
+                  حذف
+                </button>
+              </div>
+            `).join("");
+        }
+      }
+    }
+
+    async function openOfflineModal() {
+      await refreshOfflineStats();
+      const modal = document.getElementById("offlineModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeOfflineModal() {
+      const modal = document.getElementById("offlineModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function downloadFullMushafOffline() {
+      const btn = document.getElementById("btnDownloadFullMushaf");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "جاري تحميل المصحف الشريف كاملاً (114 سورة)...";
+      }
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/quran/quran-uthmani");
+        if (!res.ok) throw new Error("فشل الاتصال بخادم المصحف");
+        const json = await res.json();
+        const surahs = json?.data?.surahs;
+        if (!Array.isArray(surahs) || surahs.length < 114) {
+          throw new Error("بيانات المصحف غير مكتملة");
+        }
+
+        const records = surahs.map((s) => {
+          const ayahs = (s.ayahs || []).map((a) => ({
+            numberInSurah: a.numberInSurah,
+            text: a.text,
+            page: a.page || 1,
+            juz: a.juz || 1
+          }));
+          mushafCache.set(s.number, ayahs);
+          return { number: s.number, ayahs };
+        });
+
+        await OfflineDB.saveAllSurahsText(records);
+        await refreshOfflineStats();
+        showToast("تم حفظ المصحف الشريف كاملاً (114 سورة) للقراءة بدون نت!");
+      } catch {
+        showToast("تعذر تحميل المصحف الآن، تأكد من توفر الإنترنت مؤقتاً أثناء التحميل", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "تحميل المصحف كاملاً للقراءة بدون نت";
+        }
+      }
+    }
+
+    async function downloadSingleSurahAudio(reciter, surahNumber) {
+      const surah = SURAHS_DATA.find((s) => s.number === surahNumber);
+      if (!surah || !reciter) return false;
+      const candidates = getAudioCandidates(reciter, surahNumber);
+      const key = `${reciter.id}_${surahNumber}`;
+
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const blob = await res.blob();
+            if (blob && blob.size > 1000) {
+              await OfflineDB.saveSurahAudio({
+                key,
+                reciterId: reciter.id,
+                reciterName: reciter.name,
+                surahNumber: surah.number,
+                surahName: surah.name,
+                blob,
+                url,
+                savedAt: Date.now()
+              });
+              savedOfflineAudioKeys.add(key);
+              return true;
+            }
+          }
+        } catch {
+          try {
+            if ("caches" in window) {
+              const opaqueRes = await fetch(url, { mode: "no-cors" });
+              const cache = await caches.open(OFFLINE_AUDIO_CACHE_NAME);
+              await cache.put(url, opaqueRes);
+              await OfflineDB.saveSurahAudio({
+                key,
+                reciterId: reciter.id,
+                reciterName: reciter.name,
+                surahNumber: surah.number,
+                surahName: surah.name,
+                blob: null,
+                url,
+                savedAt: Date.now()
+              });
+              savedOfflineAudioKeys.add(key);
+              return true;
+            }
+          } catch {}
+        }
+      }
+      return false;
+    }
+
+    async function toggleSaveSurahOffline(surahNumber) {
+      const reciter = getCurrentReciter();
+      const surah = SURAHS_DATA.find((s) => s.number === surahNumber);
+      if (!reciter || !surah) return;
+
+      const key = `${reciter.id}_${surahNumber}`;
+      if (savedOfflineAudioKeys.has(key)) {
+        showToast(`سورة ${surah.name} محفوظة بالفعل للاستماع بدون نت ✓`);
+        return;
+      }
+
+      showToast(`جاري حفظ سورة ${surah.name} (${reciter.name}) للعمل بدون نت...`);
+      const ok = await downloadSingleSurahAudio(reciter, surahNumber);
+      if (ok) {
+        await refreshOfflineStats();
+        renderSurahs();
+        showToast(`تم حفظ سورة ${surah.name} بنجاح! تعمل الآن بدون نت ✓`);
+      } else {
+        showToast("تعذر حفظ السورة، تأكد من توفر الإنترنت أثناء التحميل", "error");
+      }
+    }
+
+    async function downloadJuzAmmaOffline() {
+      if (isBulkDownloading) return;
+      isBulkDownloading = true;
+      const reciter = getCurrentReciter();
+      const btn = document.getElementById("btnDownloadJuzAmma");
+      const wrap = document.getElementById("offlineProgressWrap");
+      const textEl = document.getElementById("offlineProgressText");
+      const pctEl = document.getElementById("offlineProgressPct");
+      const barEl = document.getElementById("offlineProgressBar");
+
+      if (btn) btn.disabled = true;
+      if (wrap) wrap.classList.remove("hidden");
+
+      const total = 114 - 78 + 1;
+      let done = 0;
+      let successCount = 0;
+
+      for (let num = 78; num <= 114; num++) {
+        const key = `${reciter.id}_${num}`;
+        const surah = SURAHS_DATA.find((s) => s.number === num);
+        if (textEl) textEl.textContent = `جاري حفظ سورة ${surah?.name || num}...`;
+
+        if (savedOfflineAudioKeys.has(key)) {
+          successCount++;
+        } else {
+          const ok = await downloadSingleSurahAudio(reciter, num);
+          if (ok) successCount++;
+        }
+
+        done++;
+        const pct = Math.round((done / total) * 100);
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+      }
+
+      isBulkDownloading = false;
+      if (btn) btn.disabled = false;
+      await refreshOfflineStats();
+      renderSurahs();
+      showToast(`تم حفظ ${successCount} سورة من جزء عمّ للاستماع بدون نت!`);
+    }
+
+    function playSavedOfflineSurah(reciterId, surahNumber) {
+      selectedReciterId = reciterId;
+      renderReciters();
+      closeOfflineModal();
+      switchMainSection("quran");
+      playSurah(surahNumber, true);
+    }
+
+    async function deleteSavedOfflineSurah(key) {
+      const rec = await OfflineDB.getSurahAudio(key);
+      if (rec && rec.url && "caches" in window) {
+        try {
+          const cache = await caches.open(OFFLINE_AUDIO_CACHE_NAME);
+          await cache.delete(rec.url);
+        } catch {}
+      }
+      await OfflineDB.deleteSurahAudio(key);
+      await refreshOfflineStats();
+      renderSurahs();
+      showToast("تم حذف السورة من ذاكرة الجوال");
+    }
+
+    async function clearAllOfflineData() {
+      await OfflineDB.clearAll();
+      if ("caches" in window) {
+        try { await caches.delete(OFFLINE_AUDIO_CACHE_NAME); } catch {}
+      }
+      mushafCache.clear();
+      await refreshOfflineStats();
+      renderSurahs();
+      showToast("تم مسح جميع الملفات المحفوظة من الجوال");
+    }
+
+    // =========================================================================
+    // 13. قسم الأذكار والأدعية والمسبحة الإلكترونية (يعمل 100% بدون إنترنت)
+    // =========================================================================
+    const ADHKAR_CATEGORIES = [
+      { id: "morning", label: "أذكار الصباح" },
+      { id: "evening", label: "أذكار المساء" },
+      { id: "prayer", label: "بعد الصلاة" },
+      { id: "sleep", label: "أذكار النوم" },
+      { id: "duas", label: "أدعية جامعة" },
+      { id: "tasbih", label: "المسبحة الإلكترونية" }
+    ];
+
+    const ADHKAR_DATA = {
+      morning: [
+        {
+          id: "m1",
+          title: "أصبحنا على الفطرة والذكر",
+          text: "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.",
+          count: 1,
+          note: "من أذكار استفتاح الصباح"
+        },
+        {
+          id: "m2",
+          title: "سيد الاستغفار والدعاء بالمغفرة",
+          text: "أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ.",
+          count: 3,
+          note: "يُقال صباحاً ومساءً لطلب المغفرة والرحمة"
+        },
+        {
+          id: "m3",
+          title: "الرضا بالله ورسوله ودينه",
+          text: "رَضِيتُ بِاللهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا وَرَسُولًا.",
+          count: 3,
+          note: "ذكر يُجدّد الإيمان والطمأنينة في القلب"
+        },
+        {
+          id: "m4",
+          title: "التوكل على الله وحده",
+          text: "حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+          count: 7,
+          note: "كفاية للهموم وتفويض الأمر لله"
+        },
+        {
+          id: "m5",
+          title: "طلب العلم والرزق والعمل",
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+          count: 1,
+          note: "دعاء مبارك في بداية اليوم"
+        },
+        {
+          id: "m6",
+          title: "التسبيح والتحميد",
+          text: "سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ.",
+          count: 33,
+          note: "كلمتان خفيفتان على اللسان ثقيلتان في الميزان"
+        },
+        {
+          id: "m7",
+          title: "الصلاة على النبي ﷺ",
+          text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ.",
+          count: 10,
+          note: "سبب لنيل الشفاعة وانشراح الصدر"
+        }
+      ],
+      evening: [
+        {
+          id: "e1",
+          title: "استفتاح المساء بذكر الله",
+          text: "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.",
+          count: 1,
+          note: "من أذكار بداية المساء"
+        },
+        {
+          id: "e2",
+          title: "التحصين بسم الله",
+          text: "بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+          count: 3,
+          note: "حفظ وتحصين بإذن الله تعالى"
+        },
+        {
+          id: "e3",
+          title: "الاستعاذة بكلمات الله",
+          text: "أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+          count: 3,
+          note: "حرز من كل سوء في المساء"
+        },
+        {
+          id: "e4",
+          title: "سؤال العفو والعافية",
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي.",
+          count: 1,
+          note: "دعاء شامل للعافية والستر"
+        },
+        {
+          id: "e5",
+          title: "التوحيد والملك والحمد",
+          text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+          count: 10,
+          note: "ذكر عظيم الأجر في المساء والصباح"
+        },
+        {
+          id: "e6",
+          title: "الاستغفار قبل ختام اليوم",
+          text: "أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ.",
+          count: 33,
+          note: "تطهير للقلب ومحو للذنوب"
+        }
+      ],
+      prayer: [
+        {
+          id: "p1",
+          title: "الاستغفار عقب السلام",
+          text: "أَسْتَغْفِرُ اللهَ، أَسْتَغْفِرُ اللهَ، أَسْتَغْفِرُ اللهَ. اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالإِكْرَامِ.",
+          count: 1,
+          note: "يُقال مباشرة بعد التسليم من الصلاة"
+        },
+        {
+          id: "p2",
+          title: "التسبيح بعد الصلاة",
+          text: "سُبْحَانَ اللهِ.",
+          count: 33,
+          note: "ثلاثاً وثلاثين مرة دبر كل صلاة مكتوبة"
+        },
+        {
+          id: "p3",
+          title: "التحميد بعد الصلاة",
+          text: "الْحَمْدُ لِلَّهِ.",
+          count: 33,
+          note: "ثلاثاً وثلاثين مرة دبر كل صلاة مكتوبة"
+        },
+        {
+          id: "p4",
+          title: "التكبير بعد الصلاة",
+          text: "اللهُ أَكْبَرُ.",
+          count: 33,
+          note: "ثلاثاً وثلاثين مرة دبر كل صلاة مكتوبة"
+        },
+        {
+          id: "p5",
+          title: "تمام المائة بالتهليل",
+          text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+          count: 1,
+          note: "تُقال مرة واحدة لإتمام المائة"
+        },
+        {
+          id: "p6",
+          title: "الإعانة على الذكر والشكر",
+          text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.",
+          count: 1,
+          note: "دعاء عظيم بعد كل صلاة"
+        }
+      ],
+      sleep: [
+        {
+          id: "s1",
+          title: "باسمك ربي وضعت جنبي",
+          text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+          count: 1,
+          note: "يُقال عند أخذ المضجع للنوم"
+        },
+        {
+          id: "s2",
+          title: "الوقاية من العذاب",
+          text: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.",
+          count: 3,
+          note: "يُقال ثلاث مرات عند النوم"
+        },
+        {
+          id: "s3",
+          title: "تسبيح النوم (التسبيح والتحميد والتكبير)",
+          text: "سُبْحَانَ اللهِ (33) • الْحَمْدُ لِلَّهِ (33) • اللهُ أَكْبَرُ (34).",
+          count: 1,
+          note: "يعين على القوة والبركة في اليقظة"
+        },
+        {
+          id: "s4",
+          title: "تفويض الأمر قبل المنام",
+          text: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ رَغْبَةً وَرَهْبَةً إِلَيْكَ.",
+          count: 1,
+          note: "ختام مبارك قبل النوم"
+        },
+        {
+          id: "s5",
+          title: "قراءة المعوذات وسورة الإخلاص",
+          text: "يُستحب قراءة سورة الإخلاص والفلق والناس ثلاث مرات والنفث في الكفين والمسح بهما قبل النوم.",
+          count: 3,
+          note: "يمكنك قراءتها أو سماعها من قسم القرآن بالمنصة"
+        }
+      ],
+      duas: [
+        {
+          id: "d1",
+          title: "دعاء صدقة جارية وعموم الخير",
+          text: "اللَّهُمَّ اجْعَلْ هَذَا الْعَمَلَ خَالِصًا لِوَجْهِكَ الْكَرِيمِ، وَتَقَبَّلْهُ صَدَقَةً جَارِيَةً نَافِعَةً لِصَاحِبِهِ وَلِوَالِدَيْهِ وَلِجَمِيعِ الْمُسْلِمِينَ.",
+          count: 1,
+          note: "دعاء بالقبول والبركة"
+        },
+        {
+          id: "d2",
+          title: "دعاء للوالدين",
+          text: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا، وَاجْزِهِمَا عَنِّي خَيْرَ الْجَزَاءِ.",
+          count: 1,
+          note: "برٌّ متصل بالوالدين أحياءً وأمواتاً"
+        },
+        {
+          id: "d3",
+          title: "جوامع الخير في الدنيا والآخرة",
+          text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",
+          count: 3,
+          note: "من أجمع الأدعية للخير كله"
+        },
+        {
+          id: "d4",
+          title: "دعاء تفريج الكرب والهم",
+          text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ، يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ.",
+          count: 3,
+          note: "دعاء لكشف الهم وتيسير الأمور"
+        },
+        {
+          id: "d5",
+          title: "دعاء الشفاء والعافية",
+          text: "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا.",
+          count: 3,
+          note: "للمريض ولطلب دوام الصحة"
+        },
+        {
+          id: "d6",
+          title: "دعاء الثبات والهداية",
+          text: "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ، وَاهْدِنِي وَسَدِّدْنِي وَارْزُقْنِي حُسْنَ الْخَاتِمَةِ.",
+          count: 1,
+          note: "دعاء بالثبات على الطاعة"
+        },
+        {
+          id: "d7",
+          title: "دعاء لأموات المسلمين",
+          text: "اللَّهُمَّ اغْفِرْ لِمَوْتَانَا وَمَوْتَى الْمُسْلِمِينَ، وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، وَأَكْرِمْ نُزُلَهُمْ وَوَسِّعْ مُدْخَلَهُمْ وَاجْعَلْ قُبُورَهُمْ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.",
+          count: 1,
+          note: "دعاء بالرحمة والمغفرة"
+        }
+      ]
+    };
+
+    let currentMainSection = "quran";
+    let currentAdhkarCategory = "morning";
+    const adhkarCountsState = {};
+    let tasbihCurrentCount = 0;
+    let tasbihTarget = 33;
+    let tasbihTotalCount = Number(safeGetLocal("os_quran_tasbih_total_v1") || 0);
+
+    function switchMainSection(secName) {
+      currentMainSection = secName === "adhkar" ? "adhkar" : "quran";
+      const quranView = document.getElementById("quranMainView");
+      const adhkarView = document.getElementById("adhkarMainView");
+      const btnQ = document.getElementById("mainNav-quran");
+      const btnA = document.getElementById("mainNav-adhkar");
+      const headerBtn = document.getElementById("headerAdhkarBtn");
+
+      if (currentMainSection === "adhkar") {
+        if (quranView) quranView.classList.add("hidden");
+        if (adhkarView) adhkarView.classList.remove("hidden");
+        if (btnQ) btnQ.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-emerald-200 hover:bg-emerald-900/50 flex items-center justify-center gap-2";
+        if (btnA) btnA.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-amber-500 text-[#04100e] shadow-md flex items-center justify-center gap-2";
+        if (headerBtn) headerBtn.className = "flex items-center gap-1.5 bg-amber-500 text-[#04100e] border border-amber-400 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors";
+        renderAdhkarTabs();
+        renderAdhkarContent();
+      } else {
+        if (adhkarView) adhkarView.classList.add("hidden");
+        if (quranView) quranView.classList.remove("hidden");
+        if (btnQ) btnQ.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-700 text-white shadow-md flex items-center justify-center gap-2";
+        if (btnA) btnA.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-emerald-200 hover:bg-emerald-900/50 flex items-center justify-center gap-2";
+        if (headerBtn) headerBtn.className = "flex items-center gap-1.5 bg-emerald-900/60 hover:bg-emerald-800/80 border border-emerald-700/60 text-emerald-100 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors";
+      }
+    }
+
+    function toggleAdhkarSection() {
+      switchMainSection(currentMainSection === "adhkar" ? "quran" : "adhkar");
+    }
+
+    function selectAdhkarCategory(catId) {
+      currentAdhkarCategory = catId;
+      renderAdhkarTabs();
+      renderAdhkarContent();
+    }
+
+    function renderAdhkarTabs() {
+      const row = document.getElementById("adhkarTabsRow");
+      if (!row) return;
+      row.innerHTML = ADHKAR_CATEGORIES.map((cat) => {
+        const active = cat.id === currentAdhkarCategory;
+        const cls = active
+          ? "bg-emerald-700 text-white border-emerald-500/50 shadow-md"
+          : "bg-[#04100e] text-emerald-300 border-emerald-900 hover:bg-emerald-900/50";
+        return `
+          <button
+            type="button"
+            onclick="selectAdhkarCategory('${cat.id}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${cls}"
+          >
+            ${escapeHtml(cat.label)}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderAdhkarContent() {
+      const grid = document.getElementById("adhkarCardsGrid");
+      const tasbihView = document.getElementById("tasbihView");
+      const progBadge = document.getElementById("adhkarProgressBadge");
+      if (!grid || !tasbihView) return;
+
+      if (currentAdhkarCategory === "tasbih") {
+        grid.classList.add("hidden");
+        tasbihView.classList.remove("hidden");
+        if (progBadge) progBadge.textContent = `الإجمالي: ${tasbihTotalCount}`;
+        updateTasbihUI();
+        return;
+      }
+
+      tasbihView.classList.add("hidden");
+      grid.classList.remove("hidden");
+
+      const items = ADHKAR_DATA[currentAdhkarCategory] || [];
+      let completedCount = 0;
+
+      grid.innerHTML = items.map((item) => {
+        const done = adhkarCountsState[item.id] || 0;
+        const isDone = done >= item.count;
+        if (isDone) completedCount++;
+        const pct = Math.min(100, Math.round((done / item.count) * 100));
+
+        const cardCls = isDone
+          ? "bg-emerald-900/50 border-emerald-500/50 shadow-md"
+          : "bg-[#071b17] border-emerald-900/70 hover:border-amber-500/40";
+        const badgeCls = isDone
+          ? "bg-emerald-600 text-white"
+          : "bg-amber-500/20 text-amber-300 border border-amber-500/40";
+
+        return `
+          <div
+            onclick="incrementDhikrCard('${item.id}')"
+            class="dhikr-card p-4 rounded-2xl border flex flex-col justify-between gap-3 ${cardCls}"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs sm:text-sm font-extrabold text-amber-300">${escapeHtml(item.title)}</h3>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); copyDhikrText('${item.id}')"
+                  class="px-2.5 py-1 rounded-lg bg-[#04100e] hover:bg-emerald-900 text-emerald-300 border border-emerald-800 text-[11px] font-bold"
+                  title="نسخ الذكر"
+                >
+                  نسخ
+                </button>
+              </div>
+              <p class="amiri-font text-lg sm:text-xl text-white leading-relaxed">
+                ${escapeHtml(item.text)}
+              </p>
+              <p class="text-[11px] text-emerald-300/80">${escapeHtml(item.note)}</p>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="w-full h-1.5 bg-[#04100e] rounded-full overflow-hidden">
+                <div class="h-1.5 ${isDone ? 'bg-emerald-500' : 'bg-amber-400'} transition-all" style="width: ${pct}%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-emerald-300/80">${isDone ? 'تقبّل الله منك ✓' : 'اضغط على البطاقة للعدّ'}</span>
+                <span class="px-3 py-1 rounded-xl font-mono ${badgeCls}">
+                  ${isDone ? 'مكتمل ✓' : `${done} / ${item.count}`}
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (progBadge) {
+        progBadge.textContent = `${completedCount} / ${items.length} مكتمل`;
+      }
+    }
+
+    function incrementDhikrCard(dhikrId) {
+      const items = ADHKAR_DATA[currentAdhkarCategory] || [];
+      const item = items.find((x) => x.id === dhikrId);
+      if (!item) return;
+
+      const cur = adhkarCountsState[dhikrId] || 0;
+      if (cur >= item.count) return;
+      adhkarCountsState[dhikrId] = cur + 1;
+      if (navigator.vibrate) {
+        try { navigator.vibrate(18); } catch {}
+      }
+      renderAdhkarContent();
+
+      const allDone = items.every((x) => (adhkarCountsState[x.id] || 0) >= x.count);
+      if (allDone) {
+        showToast("ما شاء الله! أتممت جميع أذكار هذا القسم، تقبّل الله منك ✓");
+      }
+    }
+
+    function resetCurrentAdhkarCategory() {
+      if (currentAdhkarCategory === "tasbih") {
+        resetTasbihCurrent();
+        return;
+      }
+      const items = ADHKAR_DATA[currentAdhkarCategory] || [];
+      items.forEach((item) => {
+        adhkarCountsState[item.id] = 0;
+      });
+      renderAdhkarContent();
+      showToast("تمت إعادة ضبط عدّاد الأذكار");
+    }
+
+    function copyDhikrText(dhikrId) {
+      const items = ADHKAR_DATA[currentAdhkarCategory] || [];
+      const item = items.find((x) => x.id === dhikrId);
+      if (!item) return;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = item.text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("تم نسخ الذكر بنجاح ✓");
+      } catch {
+        showToast("تعذر النسخ حالياً", "error");
+      }
+    }
+
+    function setTasbihTarget(targetVal) {
+      tasbihTarget = targetVal;
+      [33, 100, 0].forEach((val) => {
+        const btn = document.getElementById(`tasbihTarget-${val}`);
+        if (!btn) return;
+        btn.className = val === targetVal
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-[#04100e]"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#04100e] text-emerald-300 border border-emerald-800";
+      });
+      updateTasbihUI();
+    }
+
+    function changeTasbihPhrase() {
+      tasbihCurrentCount = 0;
+      updateTasbihUI();
+    }
+
+    function incrementTasbih() {
+      tasbihCurrentCount++;
+      tasbihTotalCount++;
+      safeSetLocal("os_quran_tasbih_total_v1", String(tasbihTotalCount));
+      if (navigator.vibrate) {
+        try { navigator.vibrate(20); } catch {}
+      }
+      if (tasbihTarget > 0 && tasbihCurrentCount === tasbihTarget) {
+        showToast(`أتممت ${tasbihTarget} تسبيحة! تقبّل الله منك ✓`);
+      }
+      updateTasbihUI();
+    }
+
+    function resetTasbihCurrent() {
+      tasbihCurrentCount = 0;
+      updateTasbihUI();
+      showToast("تم تصفير عدّاد المسبحة");
+    }
+
+    function updateTasbihUI() {
+      const countEl = document.getElementById("tasbihCountDisplay");
+      const targetEl = document.getElementById("tasbihTargetLabel");
+      const totalEl = document.getElementById("tasbihTotalDisplay");
+      const progBadge = document.getElementById("adhkarProgressBadge");
+      if (countEl) countEl.textContent = String(tasbihCurrentCount);
+      if (targetEl) targetEl.textContent = tasbihTarget > 0 ? `من ${tasbihTarget}` : "عدّاد مفتوح";
+      if (totalEl) totalEl.textContent = String(tasbihTotalCount);
+      if (progBadge && currentAdhkarCategory === "tasbih") {
+        progBadge.textContent = `الإجمالي: ${tasbihTotalCount}`;
+      }
+    }
+
+    function initAdhkarSection() {
+      renderAdhkarTabs();
+      renderAdhkarContent();
+    }
+
+    (async function bootApp() {
+      enforceLockedStartup();
       loadLocalState();
+      updateOnlineStatusUI();
+      window.addEventListener("online", updateOnlineStatusUI);
+      window.addEventListener("offline", updateOnlineStatusUI);
+
       renderReciters();
       renderSurahs();
+      initAdhkarSection();
+      initPwaInstall();
 
-      // تهيئة التشفير والمزامنة السحابية في الخلفية
-      initAdminPinHash();
+      try {
+        await refreshOfflineStats();
+        renderSurahs();
+      } catch {}
+
+      await initAdminPinHash();
       if (window.cloudStore) {
         window.startCloudSync();
-      } else {
-        updateCloudStatusBadge(false);
       }
-    });
+    })();
   </script>
 </body>
 </html>
